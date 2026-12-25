@@ -5,7 +5,6 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ArrowUpRight, Download } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import HeroCanvas from "./HeroCanvas";
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -91,9 +90,6 @@ export default function Hero() {
           aria-hidden="true"
         />
       </div>
-
-      {/* Subtle Ambient WebGL Studio Dust Motes on Desktop */}
-      <HeroCanvas />
 
       <div className="relative z-10 mt-2 mx-auto w-full max-w-6xl px-4 sm:mt-3 sm:px-6 lg:mt-0">
         <div className="max-w-[490px]">
