@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import { GithubIcon, LeetcodeIcon, LinkedinIcon } from "./BrandIcons";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import SectionDivider from "./SectionDivider";
+import SectionHeader from "./SectionHeader";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -49,8 +51,13 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#060E24]/75 to-[#040917] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#091536]/85 to-[#040917] py-20 sm:py-28"
     >
+      <SectionDivider accent="violet" />
+      <div
+        className="bg-grid-stage pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
       {/* Gentle closing blue/violet horizon glow */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -68,12 +75,11 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
-            Get In Touch
-          </p>
-          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
-            Have an idea? Let&apos;s build something meaningful.
-          </h2>
+          <SectionHeader
+            eyebrow="Get In Touch"
+            title="Have an idea? Let's build something meaningful."
+            accent="violet"
+          />
         </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">

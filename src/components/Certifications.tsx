@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { Award, ExternalLink } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import SectionDivider from "./SectionDivider";
+import SectionHeader from "./SectionHeader";
 
 export default function Certifications() {
   return (
@@ -10,6 +12,7 @@ export default function Certifications() {
       id="certifications"
       className="relative scroll-mt-24 overflow-hidden bg-[#040917] py-20 sm:py-28"
     >
+      <SectionDivider accent="blue" />
       {/* Subtle cool studio wash */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -27,12 +30,11 @@ export default function Certifications() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
-            Credentials
-          </p>
-          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
-            Certifications &amp; Learning
-          </h2>
+          <SectionHeader
+            eyebrow="Credentials"
+            title="Certifications & Learning"
+            accent="blue"
+          />
         </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

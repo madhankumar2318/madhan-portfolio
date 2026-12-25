@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { GraduationCap, MapPin, Calendar } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import SectionDivider from "./SectionDivider";
+import SectionHeader from "./SectionHeader";
 
 export default function About() {
   return (
@@ -10,6 +12,7 @@ export default function About() {
       id="about"
       className="relative scroll-mt-24 overflow-hidden bg-[#040917] py-20 sm:py-28"
     >
+      <SectionDivider accent="blue" />
       {/* Calm electric-blue right-side studio wash */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -29,12 +32,11 @@ export default function About() {
         >
           {/* Left Editorial Column */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
-              Profile
-            </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
-              About Me
-            </h2>
+            <SectionHeader
+              eyebrow="Profile"
+              title="About Me"
+              accent="blue"
+            />
             <p className="mt-6 text-base leading-relaxed text-[#9CA8B8] sm:text-lg">
               {PORTFOLIO_DATA.personal.aboutIntro}
             </p>

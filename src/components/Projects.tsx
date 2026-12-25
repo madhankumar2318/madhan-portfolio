@@ -6,6 +6,8 @@ import { ExternalLink, Layers } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { GithubIcon } from "./BrandIcons";
 import ProjectPreview from "./ProjectPreview";
+import SectionDivider from "./SectionDivider";
+import SectionHeader from "./SectionHeader";
 import TiltCard from "./TiltCard";
 
 export default function Projects() {
@@ -18,8 +20,13 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#070D28]/85 to-[#040917] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#091436]/85 to-[#040917] py-20 sm:py-28"
     >
+      <SectionDivider accent="violet" />
+      <div
+        className="bg-grid-stage pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
       {/* Royal-violet & electric-blue centerpiece stage glow */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -38,16 +45,12 @@ export default function Projects() {
           className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
         >
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
-              Selected Work
-            </p>
-            <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
-              Featured Projects
-            </h2>
-            <p className="mt-3 text-base text-[#9CA8B8]">
-              Full-stack systems combining Spring Boot backends, modern React
-              &amp; Next.js interfaces, and applied AI workflows.
-            </p>
+            <SectionHeader
+              eyebrow="Selected Work"
+              title="Featured Projects"
+              description="Full-stack systems combining Spring Boot backends, modern React & Next.js interfaces, and applied AI workflows."
+              accent="violet"
+            />
           </div>
 
           {selectedTech && (

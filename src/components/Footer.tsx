@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { ArrowUp, Mail } from "lucide-react";
 import { GithubIcon, LeetcodeIcon, LinkedinIcon } from "./BrandIcons";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import SectionDivider from "./SectionDivider";
 
 const emptySubscribe = () => () => {};
 
@@ -21,6 +22,7 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-[#040917] py-10">
+      <SectionDivider accent="blue" />
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"

@@ -101,3 +101,22 @@ body {
     );
   background-size: 64px 64px;
 }
+
+/* Feathered architectural dot-grid stage for spotlight sections */
+.bg-grid-stage {
+  background-image: radial-gradient(
+    rgba(138, 172, 255, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 70% at 50% 50%,
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 70% at 50% 50%,
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}

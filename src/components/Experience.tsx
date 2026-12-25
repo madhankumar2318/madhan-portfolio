@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Briefcase, Calendar, MapPin } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import SectionDivider from "./SectionDivider";
+import SectionHeader from "./SectionHeader";
 
 export default function Experience() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -18,6 +20,7 @@ export default function Experience() {
       id="experience"
       className="relative scroll-mt-24 overflow-hidden bg-[#040917] py-20 sm:py-28"
     >
+      <SectionDivider accent="blue" />
       {/* Focused blue-to-violet glow behind the timeline */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -35,12 +38,11 @@ export default function Experience() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
-            Career Timeline
-          </p>
-          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
-            Professional Experience
-          </h2>
+          <SectionHeader
+            eyebrow="Career Timeline"
+            title="Professional Experience"
+            accent="blue"
+          />
         </motion.div>
 
         <div ref={timelineRef} className="relative mt-12 pl-6 sm:pl-10">

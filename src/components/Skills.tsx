@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { Cloud, Code2, Cpu, GitBranch } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import SectionDivider from "./SectionDivider";
+import SectionHeader from "./SectionHeader";
 import TiltCard from "./TiltCard";
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
@@ -22,8 +24,13 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#07122D]/80 to-[#040917] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#0A183B]/85 to-[#040917] py-20 sm:py-28"
     >
+      <SectionDivider accent="violet" />
+      <div
+        className="bg-grid-stage pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
       {/* Warm-lamp amber + electric-blue radial studio lighting */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -41,16 +48,12 @@ export default function Skills() {
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
-            Capabilities
-          </p>
-          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
-            Technical Arsenal
-          </h2>
-          <p className="mt-3 text-base text-[#9CA8B8]">
-            Core languages, backend frameworks, cloud platforms, and developer
-            tools I use to design and ship software.
-          </p>
+          <SectionHeader
+            eyebrow="Capabilities"
+            title="Technical Arsenal"
+            description="Core languages, backend frameworks, cloud platforms, and developer tools I use to design and ship software."
+            accent="violet"
+          />
         </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
