@@ -35,11 +35,28 @@ function HeroFallbackVisual() {
       className="relative flex h-full w-full items-center justify-center"
       aria-hidden="true"
     >
-      <div className="relative flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80">
+      <div className="relative flex h-64 w-72 flex-col items-center justify-center sm:h-80 sm:w-80">
         <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#4C8DFF]/20 via-[#9270FF]/15 to-transparent blur-2xl" />
-        <div className="absolute inset-4 rounded-full border border-[#4C8DFF]/30 bg-[#101827]/40 backdrop-blur-md" />
-        <div className="absolute inset-10 rotate-45 rounded-3xl border border-[#9270FF]/35 bg-gradient-to-br from-white/10 to-transparent shadow-2xl" />
-        <div className="h-24 w-24 rounded-2xl border border-white/20 bg-gradient-to-br from-[#4C8DFF]/35 to-[#9270FF]/35 shadow-[0_0_50px_rgba(76,141,255,0.3)] backdrop-blur-xl" />
+        <div className="relative flex items-end gap-3">
+          {/* Minimalist Laptop Outline */}
+          <div className="flex flex-col items-center">
+            <div className="h-28 w-40 rounded-t-xl border border-[#4C8DFF]/40 bg-[#080B12]/90 p-3 shadow-[0_0_30px_rgba(76,141,255,0.2)]">
+              <div className="space-y-1.5">
+                <div className="h-1.5 w-16 rounded bg-[#9270FF]/70" />
+                <div className="h-1.5 w-28 rounded bg-[#4C8DFF]/70" />
+                <div className="h-1.5 w-24 rounded bg-white/25" />
+                <div className="h-1.5 w-20 rounded bg-[#4C8DFF]/50" />
+              </div>
+            </div>
+            <div className="h-2.5 w-44 rounded-b-lg border border-t-0 border-white/20 bg-[#1f2937]" />
+          </div>
+          {/* Minimalist Book Stack Outline */}
+          <div className="flex flex-col gap-1">
+            <div className="h-3.5 w-16 rounded-sm border border-[#4C8DFF]/40 bg-[#111927]" />
+            <div className="h-3.5 w-18 rounded-sm border border-[#9270FF]/40 bg-[#1b1f36]" />
+            <div className="h-4 w-20 rounded-sm border border-[#4C8DFF]/40 bg-[#131c31]" />
+          </div>
+        </div>
       </div>
     </div>
   );
