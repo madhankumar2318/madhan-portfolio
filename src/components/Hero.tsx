@@ -41,7 +41,7 @@ export default function Hero() {
     <section
       id="home"
       ref={containerRef}
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#040917] pt-24 pb-8 sm:pt-28 lg:py-0"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#040917] pt-16 pb-12 lg:flex-row lg:items-center lg:py-0"
     >
       {/* Desktop Full-Bleed UHD Studio Workspace Background */}
       <div className="pointer-events-none absolute inset-0 hidden bg-[#040917] lg:block">
@@ -54,7 +54,6 @@ export default function Hero() {
           sizes="100vw"
           className="object-cover object-right"
         />
-        {/* Seamless edge melts into the unified #040917 studio gradient */}
         <div
           className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#040917] via-[#040917]/55 to-transparent"
           aria-hidden="true"
@@ -65,22 +64,40 @@ export default function Hero() {
         />
       </div>
 
+      {/* Mobile & Tablet Seamless Top Studio Showcase (crops out empty left wall, melts into #040917) */}
+      <div className="relative h-[230px] w-full overflow-hidden min-[375px]:h-[260px] sm:h-[340px] lg:hidden">
+        <div className="absolute inset-y-0 right-0 w-[172%] max-w-none sm:w-[134%]">
+          <Image
+            src="/images/hero-workspace.webp"
+            alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
+            fill
+            priority
+            unoptimized
+            sizes="175vw"
+            className="object-cover object-[center_44%]"
+          />
+        </div>
+        {/* Smooth atmospheric edge melts into #040917 */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#040917]/80 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#040917] via-[#040917]/70 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#040917]/85 to-transparent"
+          aria-hidden="true"
+        />
+      </div>
+
       {/* Subtle Ambient WebGL Studio Dust Motes on Desktop */}
       <HeroCanvas />
 
-      {/* Mobile Subtle Ambient Background Glow matching picture */}
-      <div
-        className="pointer-events-none absolute -top-24 left-[-10%] h-[320px] w-[320px] rounded-full bg-[#2937DD]/15 blur-[120px] lg:hidden"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-16 right-[-10%] h-[280px] w-[280px] rounded-full bg-[#7C3AED]/15 blur-[120px] lg:hidden"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 -mt-6 mx-auto w-full max-w-6xl px-4 sm:-mt-8 sm:px-6 lg:mt-0">
         <div className="max-w-[490px]">
-          <div className="hero-stagger mb-5 inline-flex items-center gap-2 rounded-full border border-[#7698FF]/20 bg-[#050C1F]/80 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#CBD5E1] backdrop-blur-md">
+          <div className="hero-stagger mb-4 inline-flex items-center gap-2 rounded-full border border-[#7698FF]/20 bg-[#050C1F]/85 px-3 py-1.5 text-[11px] font-medium tracking-wide text-[#CBD5E1] backdrop-blur-md sm:mb-5 sm:px-3.5 sm:text-xs">
             <span className="h-2 w-2 rounded-full bg-[#4C8DFF] shadow-[0_0_10px_#4C8DFF]" />
             Available for Software Engineering &amp; AI Roles
           </div>
@@ -93,7 +110,7 @@ export default function Hero() {
               viewBox="0 0 260 16"
               fill="none"
               aria-hidden="true"
-              className="hero-underline pointer-events-none ml-auto mt-0.5 h-3 w-44 sm:w-60"
+              className="hero-underline pointer-events-none ml-auto mt-0.5 h-3 w-40 sm:w-60"
             >
               <path
                 d="M4 11.5C74 4.5 178 3.2 256 7.5"
@@ -118,7 +135,7 @@ export default function Hero() {
             </svg>
           </div>
 
-          <div className="hero-stagger mt-3 space-y-2">
+          <div className="hero-stagger mt-2.5 space-y-1.5 sm:mt-3 sm:space-y-2">
             <p className="bg-gradient-to-r from-[#60A5FA] via-[#89AFFF] to-[#9270FF] bg-clip-text text-lg font-semibold tracking-tight text-transparent sm:text-2xl">
               {PORTFOLIO_DATA.personal.primaryRole}
             </p>
@@ -127,15 +144,15 @@ export default function Hero() {
             </p>
           </div>
 
-          <p className="hero-stagger mt-5 max-w-[440px] text-base leading-relaxed text-[#CBD5E1]/90 sm:text-lg">
+          <p className="hero-stagger mt-4 max-w-[440px] text-sm leading-relaxed text-[#CBD5E1]/90 sm:mt-5 sm:text-lg">
             &ldquo;{PORTFOLIO_DATA.personal.tagline}&rdquo;
           </p>
 
           {/* Primary CTAs */}
-          <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="hero-stagger mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
             <a
               href="#projects"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#040917] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-6"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-4 py-2.5 text-xs font-semibold text-[#040917] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-sm"
             >
               <span>Explore My Projects</span>
               <ArrowUpRight
@@ -147,38 +164,11 @@ export default function Hero() {
             <a
               href={PORTFOLIO_DATA.personal.resumePath}
               download="Madhan_Kumar_S_Resume.pdf"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-[#7698FF]/20 bg-[#050C1F]/80 px-5 py-3 text-sm font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/50 hover:bg-[#091430] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:px-6"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#7698FF]/20 bg-[#050C1F]/80 px-4 py-2.5 text-xs font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/50 hover:bg-[#091430] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-sm"
             >
               <Download className="h-4 w-4 text-[#4C8DFF]" aria-hidden="true" />
               <span>Download Resume</span>
             </a>
-          </div>
-        </div>
-
-        {/* Mobile & Tablet Seamless Desk Showcase (tightly focused on the glowing desk, melted smoothly into #040917) */}
-        <div className="hero-stagger relative -mx-4 mt-8 overflow-hidden sm:-mx-6 lg:hidden">
-          <div className="relative aspect-[16/10] w-full">
-            <Image
-              src="/images/hero-workspace.webp"
-              alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
-              fill
-              priority
-              unoptimized
-              sizes="100vw"
-              className="object-cover object-[76%_center]"
-            />
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#040917] to-transparent"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#040917] to-transparent"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#040917] to-transparent"
-              aria-hidden="true"
-            />
           </div>
         </div>
       </div>
