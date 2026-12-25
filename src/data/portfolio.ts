@@ -54,8 +54,8 @@ export const PORTFOLIO_DATA = {
   personal: {
     name: "MADHAN KUMAR S",
     displayName: "Madhan Kumar S",
-    primaryRole: "AI & Data Science Developer",
-    secondaryRole: "Software Engineer | Full-Stack Developer",
+    primaryRole: "Aspiring Software Engineer",
+    secondaryRole: "Full Stack Developer",
     tagline:
       "Building intelligent solutions through software engineering, AI, and modern technologies.",
     aboutIntro:

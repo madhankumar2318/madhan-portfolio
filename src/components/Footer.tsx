@@ -37,7 +37,7 @@ export default function Footer() {
             {PORTFOLIO_DATA.personal.displayName}
           </p>
           <p className="mt-1 text-xs text-[#9CA8B8]">
-            Software Engineer | AI &amp; Data Science Developer
+            Full Stack Developer | Aspiring Software Engineer
           </p>
         </div>
 

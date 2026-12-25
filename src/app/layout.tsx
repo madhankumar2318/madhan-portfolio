@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     "Explore the portfolio of Madhan Kumar S, an AI and Data Science undergraduate specializing in Java, Spring Boot, full-stack development, and AI-powered applications.",
   keywords: [
     "Madhan Kumar S",
-    "Software Engineer",
-    "AI & Data Science Developer",
+    "Aspiring Software Engineer",
+    "Full Stack Developer",
     "Full-Stack Developer",
     "Java",
     "Spring Boot",
