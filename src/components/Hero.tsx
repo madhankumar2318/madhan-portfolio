@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { GithubIcon, LeetcodeIcon, LinkedinIcon } from "./BrandIcons";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export default function Hero() {
+  const { linkedin, github, leetcode } = PORTFOLIO_DATA.socials;
   const [isReady, setIsReady] = useState(false);
   const desktopImgRef = useRef<HTMLImageElement | null>(null);
   const mobileImgRef = useRef<HTMLImageElement | null>(null);
@@ -178,26 +180,57 @@ export default function Hero() {
           </p>
 
           {/* Primary CTAs */}
-          <div className="mt-6 flex flex-col gap-3 min-[430px]:flex-row min-[430px]:flex-wrap min-[430px]:items-center sm:mt-8 sm:gap-3.5">
-            <a
-              href="#projects"
-              className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#040917] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white min-[430px]:w-auto sm:min-h-[48px] sm:px-6"
-            >
-              <span>Explore My Projects</span>
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
+          <div className="mt-6 flex flex-col gap-3 sm:mt-8">
+            <div>
+              <a
+                href="#projects"
+                className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#040917] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[48px] sm:w-auto sm:px-6"
+              >
+                <span>Explore My Projects</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
 
-            <a
-              href={PORTFOLIO_DATA.personal.resumePath}
-              download="Madhan_Kumar_S_Resume.pdf"
-              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#7698FF]/20 bg-[#050C1F]/80 px-5 py-3 text-sm font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/50 hover:bg-[#091430] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] min-[430px]:w-auto sm:min-h-[48px] sm:px-6"
-            >
-              <Download className="h-4 w-4 text-[#4C8DFF]" aria-hidden="true" />
-              <span>Download Resume</span>
-            </a>
+            <div className="grid grid-cols-3 gap-2 sm:inline-flex sm:flex-wrap sm:items-center sm:gap-2.5">
+              {linkedin.url && (
+                <a
+                  href={linkedin.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#7698FF]/20 bg-[#050C1F]/80 px-2.5 py-2.5 text-xs font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/50 hover:bg-[#091430] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:gap-2 sm:px-4 sm:text-[13px]"
+                >
+                  <LinkedinIcon className="h-3.5 w-3.5 shrink-0 text-[#4C8DFF] sm:h-4 sm:w-4" />
+                  <span>LinkedIn</span>
+                </a>
+              )}
+
+              {github.url && (
+                <a
+                  href={github.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#7698FF]/20 bg-[#050C1F]/80 px-2.5 py-2.5 text-xs font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9270FF]/50 hover:bg-[#091430] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:gap-2 sm:px-4 sm:text-[13px]"
+                >
+                  <GithubIcon className="h-3.5 w-3.5 shrink-0 text-[#9270FF] sm:h-4 sm:w-4" />
+                  <span>GitHub</span>
+                </a>
+              )}
+
+              {leetcode.url && (
+                <a
+                  href={leetcode.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#7698FF]/20 bg-[#050C1F]/80 px-2.5 py-2.5 text-xs font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/50 hover:bg-[#091430] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:gap-2 sm:px-4 sm:text-[13px]"
+                >
+                  <LeetcodeIcon className="h-3.5 w-3.5 shrink-0 text-[#4C8DFF] sm:h-4 sm:w-4" />
+                  <span>LeetCode</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -10,7 +10,6 @@ import {
   Send,
   User,
 } from "lucide-react";
-import { GithubIcon, LeetcodeIcon, LinkedinIcon } from "./BrandIcons";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import SectionDivider from "./SectionDivider";
 import SectionHeader from "./SectionHeader";
@@ -113,8 +112,6 @@ export default function Contact() {
     }
   };
 
-  const { linkedin, github, leetcode } = PORTFOLIO_DATA.socials;
-
   return (
     <section
       id="contact"
@@ -149,10 +146,10 @@ export default function Contact() {
           />
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Contact Cards */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            <div className="glass-panel flex items-center gap-4 rounded-2xl p-5 sm:col-span-2 lg:col-span-1">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+          {/* Contact Cards (stretched smoothly on desktop to balance the form card) */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:flex lg:h-full lg:flex-col">
+            <div className="glass-panel flex items-center gap-4 rounded-2xl p-5 sm:col-span-2 lg:col-span-1 lg:flex-1">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
                 <User className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />
               </div>
@@ -168,7 +165,7 @@ export default function Contact() {
 
             <a
               href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-              className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40"
+              className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40 lg:flex-1"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
                 <Mail className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />
@@ -185,7 +182,7 @@ export default function Contact() {
 
             <a
               href={PORTFOLIO_DATA.personal.phoneHref}
-              className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40"
+              className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40 lg:flex-1"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
                 <Phone className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />
@@ -199,80 +196,6 @@ export default function Contact() {
                 </p>
               </div>
             </a>
-
-            <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-3 sm:col-span-2 lg:col-span-1">
-              {linkedin.url ? (
-                <a
-                  href={linkedin.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-panel flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl px-3 py-3.5 transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
-                >
-                  <LinkedinIcon className="h-4 w-4 shrink-0 text-[#4C8DFF]" />
-                  <span className="text-sm font-semibold text-[#F5F7FA]">
-                    LinkedIn
-                  </span>
-                </a>
-              ) : (
-                <div
-                  title={linkedin.placeholderNote}
-                  className="glass-panel flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl px-3 py-3.5 opacity-75"
-                >
-                  <LinkedinIcon className="h-4 w-4 shrink-0 text-[#4C8DFF]" />
-                  <span className="text-sm font-semibold text-[#F5F7FA]">
-                    LinkedIn
-                  </span>
-                </div>
-              )}
-
-              {github.url ? (
-                <a
-                  href={github.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-panel flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl px-3 py-3.5 transition-all hover:-translate-y-0.5 hover:border-[#9270FF]/40 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
-                >
-                  <GithubIcon className="h-4 w-4 shrink-0 text-[#9270FF]" />
-                  <span className="text-sm font-semibold text-[#F5F7FA]">
-                    GitHub
-                  </span>
-                </a>
-              ) : (
-                <div
-                  title={github.placeholderNote}
-                  className="glass-panel flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl px-3 py-3.5 opacity-75"
-                >
-                  <GithubIcon className="h-4 w-4 shrink-0 text-[#9270FF]" />
-                  <span className="text-sm font-semibold text-[#F5F7FA]">
-                    GitHub
-                  </span>
-                </div>
-              )}
-
-              {leetcode.url ? (
-                <a
-                  href={leetcode.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass-panel flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl px-3 py-3.5 transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
-                >
-                  <LeetcodeIcon className="h-4 w-4 shrink-0 text-[#4C8DFF]" />
-                  <span className="text-sm font-semibold text-[#F5F7FA]">
-                    LeetCode
-                  </span>
-                </a>
-              ) : (
-                <div
-                  title={leetcode.placeholderNote}
-                  className="glass-panel flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl px-3 py-3.5 opacity-75"
-                >
-                  <LeetcodeIcon className="h-4 w-4 shrink-0 text-[#4C8DFF]" />
-                  <span className="text-sm font-semibold text-[#F5F7FA]">
-                    LeetCode
-                  </span>
-                </div>
-              )}
-            </div>
           </div>
 
           {/* Contact Form */}
