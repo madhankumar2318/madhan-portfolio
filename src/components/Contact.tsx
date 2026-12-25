@@ -118,7 +118,7 @@ export default function Contact() {
               </div>
             </a>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2">
               {linkedin.url ? (
                 <a
                   href={linkedin.url}
@@ -272,7 +272,7 @@ export default function Contact() {
               <div className="mt-6 flex justify-end">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-6 py-2.5 text-sm font-semibold text-[#080B12] shadow-[0_8px_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-6 py-2.5 text-sm font-semibold text-[#080B12] shadow-[0_8px_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Send Message</span>

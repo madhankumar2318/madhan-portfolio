@@ -1,10 +1,18 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Briefcase, Calendar, MapPin } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export default function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const railScaleY = useTransform(scrollYProgress, [0, 1], [0.15, 1]);
+
   return (
     <section
       id="experience"
@@ -26,10 +34,16 @@ export default function Experience() {
           </h2>
         </motion.div>
 
-        <div className="relative mt-12 pl-6 sm:pl-10">
-          {/* Vertical timeline rail */}
+        <div ref={timelineRef} className="relative mt-12 pl-6 sm:pl-10">
+          {/* Background track rail */}
           <div
-            className="absolute top-2 bottom-2 left-2 w-px bg-gradient-to-b from-[#4C8DFF] via-[#9270FF]/60 to-transparent sm:left-3"
+            className="absolute top-2 bottom-2 left-2 w-px bg-white/10 sm:left-3"
+            aria-hidden="true"
+          />
+          {/* Animated timeline progression rail */}
+          <motion.div
+            style={{ scaleY: railScaleY }}
+            className="absolute top-2 bottom-2 left-2 w-px origin-top bg-gradient-to-b from-[#4C8DFF] via-[#9270FF] to-[#4C8DFF]/30 sm:left-3"
             aria-hidden="true"
           />
 
@@ -51,7 +65,7 @@ export default function Experience() {
                   <span className="h-1.5 w-1.5 rounded-full bg-[#4C8DFF]" />
                 </span>
 
-                <div className="glass-panel rounded-2xl p-6 sm:p-8">
+                <div className="glass-panel rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/30 sm:p-8">
                   <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
                     <div>
                       <div className="inline-flex items-center gap-2 text-xs font-medium text-[#4C8DFF]">

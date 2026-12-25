@@ -35,7 +35,7 @@ export default function Footer() {
           <a
             href={`mailto:${PORTFOLIO_DATA.personal.email}`}
             aria-label="Email Madhan Kumar S"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-colors hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA]"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -46,7 +46,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-colors hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
             >
               <LinkedinIcon className="h-4 w-4" />
             </a>
@@ -58,7 +58,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-colors hover:border-[#9270FF]/40 hover:text-[#F5F7FA]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#9270FF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
             >
               <GithubIcon className="h-4 w-4" />
             </a>
@@ -68,7 +68,7 @@ export default function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-[#101827]/70 px-3 text-xs font-medium text-[#9CA8B8] transition-colors hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/10 bg-[#101827]/70 px-3.5 text-xs font-medium text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
           >
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Top</span>

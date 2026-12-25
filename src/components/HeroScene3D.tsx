@@ -23,6 +23,7 @@ function KineticSculpture({ isMobile, reducedMotion }: HeroScene3DProps) {
   const innerRingRef = useRef<THREE.Mesh>(null);
   const coreRef = useRef<THREE.Mesh>(null);
   const nucleusRef = useRef<THREE.Mesh>(null);
+  const interactiveLightRef = useRef<THREE.PointLight>(null);
 
   const particlePositions = useMemo(() => {
     const count = isMobile ? 28 : 64;
@@ -57,6 +58,19 @@ function KineticSculpture({ isMobile, reducedMotion }: HeroScene3DProps) {
         targetY,
         dt * 3
       );
+
+      if (interactiveLightRef.current) {
+        interactiveLightRef.current.position.x = THREE.MathUtils.lerp(
+          interactiveLightRef.current.position.x,
+          state.pointer.x * 3.2,
+          dt * 4
+        );
+        interactiveLightRef.current.position.y = THREE.MathUtils.lerp(
+          interactiveLightRef.current.position.y,
+          state.pointer.y * 2.4,
+          dt * 4
+        );
+      }
     }
 
     if (coreRef.current) {
@@ -84,6 +98,15 @@ function KineticSculpture({ isMobile, reducedMotion }: HeroScene3DProps) {
 
   return (
     <group ref={rootRef} scale={scale}>
+      {!isMobile && (
+        <pointLight
+          ref={interactiveLightRef}
+          position={[0, 0, 2.8]}
+          intensity={1.8}
+          distance={7}
+          color="#4C8DFF"
+        />
+      )}
       <Float
         speed={reducedMotion ? 0 : 1.4}
         rotationIntensity={reducedMotion ? 0 : 0.22}

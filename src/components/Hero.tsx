@@ -15,7 +15,7 @@ export default function Hero() {
     ).matches;
     if (prefersReduced || !containerRef.current) return;
 
-    const ctx = gsap.context(() => {
+      const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
         y: 22,
         opacity: 0,
@@ -23,6 +23,13 @@ export default function Hero() {
         stagger: 0.09,
         ease: "power3.out",
         clearProps: "transform",
+      });
+      gsap.from(".hero-underline", {
+        scaleX: 0,
+        transformOrigin: "left center",
+        duration: 0.85,
+        delay: 0.45,
+        ease: "power3.out",
       });
     }, containerRef);
 
@@ -57,15 +64,21 @@ export default function Hero() {
             Available for Software Engineering &amp; AI Roles
           </div>
 
-          <h1 className="hero-stagger text-4xl font-bold tracking-tight text-[#F5F7FA] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+          <h1 className="hero-stagger text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
             {PORTFOLIO_DATA.personal.name}
           </h1>
 
-          <div className="hero-stagger mt-4 space-y-1.5">
-            <p className="bg-gradient-to-r from-[#4C8DFF] via-[#89AFFF] to-[#9270FF] bg-clip-text text-xl font-semibold tracking-tight text-transparent sm:text-2xl">
-              {PORTFOLIO_DATA.personal.primaryRole}
-            </p>
-            <p className="font-mono text-xs tracking-wider text-[#9CA8B8] uppercase sm:text-sm">
+          <div className="hero-stagger mt-4 space-y-2">
+            <div className="inline-block">
+              <p className="bg-gradient-to-r from-[#4C8DFF] via-[#89AFFF] to-[#9270FF] bg-clip-text text-lg font-semibold tracking-tight text-transparent sm:text-2xl">
+                {PORTFOLIO_DATA.personal.primaryRole}
+              </p>
+              <span
+                className="hero-underline mt-1 block h-[2px] w-full rounded-full bg-gradient-to-r from-[#4C8DFF] via-[#9270FF] to-transparent"
+                aria-hidden="true"
+              />
+            </div>
+            <p className="font-mono text-[11px] tracking-wider text-[#9CA8B8] uppercase sm:text-sm">
               {PORTFOLIO_DATA.personal.secondaryRole}
             </p>
           </div>
@@ -78,7 +91,7 @@ export default function Hero() {
           <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href="#projects"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-6 py-3 text-sm font-semibold text-[#080B12] shadow-[0_8px_30px_rgba(76,141,255,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#080B12] shadow-[0_8px_30px_rgba(76,141,255,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.45)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-6"
             >
               <span>Explore My Projects</span>
               <ArrowUpRight
@@ -90,7 +103,7 @@ export default function Hero() {
             <a
               href={PORTFOLIO_DATA.personal.resumePath}
               download="Madhan_Kumar_S_Resume.pdf"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/12 bg-[#101827]/70 px-6 py-3 text-sm font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/45 hover:bg-[#101827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/12 bg-[#101827]/70 px-5 py-3 text-sm font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/45 hover:bg-[#101827] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:px-6"
             >
               <Download className="h-4 w-4 text-[#4C8DFF]" aria-hidden="true" />
               <span>Download Resume</span>
@@ -99,7 +112,7 @@ export default function Hero() {
         </div>
 
         {/* Right: Interactive 3D Sculpture */}
-        <div className="relative h-[340px] w-full sm:h-[420px] lg:col-span-6 lg:h-[520px]">
+        <div className="relative h-[270px] w-full sm:h-[380px] lg:col-span-6 lg:h-[520px]">
           <HeroCanvas />
         </div>
       </div>

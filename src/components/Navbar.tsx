@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
@@ -9,6 +9,13 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,15 +53,38 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
+
   const handleLinkClick = () => {
     setMobileOpen(false);
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4C8DFF] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#080B12]"
+      >
+        Skip to main content
+      </a>
+
+      {/* Subtle Scroll Progress Indicator */}
+      <motion.div
+        style={{ scaleX }}
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#4C8DFF] via-[#89AFFF] to-[#9270FF]"
+      />
+
       <nav
         aria-label="Primary Navigation"
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-5 ${
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
             ? "glass-nav"
             : "border border-white/[0.06] bg-[#080B12]/45 backdrop-blur-md"
@@ -106,11 +136,11 @@ export default function Navbar() {
         </ul>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <a
             href={PORTFOLIO_DATA.personal.resumePath}
             download="Madhan_Kumar_S_Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#4C8DFF] px-3.5 py-2 text-xs font-semibold text-[#080B12] shadow-[0_0_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] hover:shadow-[0_0_28px_rgba(76,141,255,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-4"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#4C8DFF] px-3 py-2 text-xs font-semibold text-[#080B12] shadow-[0_0_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] hover:shadow-[0_0_28px_rgba(76,141,255,0.45)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:gap-2 sm:px-4"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>
@@ -122,7 +152,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#F5F7FA] transition-colors hover:bg-white/[0.09] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#F5F7FA] transition-colors hover:bg-white/[0.09] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />

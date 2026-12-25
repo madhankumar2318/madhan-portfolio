@@ -39,9 +39,9 @@ export default function ProjectPreview({
         </div>
 
         {/* Workspace Grid */}
-        <div className="my-3 grid grid-cols-12 gap-2.5">
+        <div className="my-3 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-12">
           {/* Left RAG & Live Feeds */}
-          <div className="col-span-5 space-y-2">
+          <div className="space-y-2 min-[380px]:col-span-5">
             <div className="rounded-lg border border-white/[0.07] bg-[#101827]/80 p-2.5">
               <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#4C8DFF]">
                 <FileSearch className="h-3 w-3" />
@@ -72,7 +72,7 @@ export default function ProjectPreview({
           </div>
 
           {/* Right Streaming AI Chat */}
-          <div className="col-span-7 flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3">
+          <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3 min-[380px]:col-span-7">
             <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#F5F7FA]">
               <Bot className="h-3.5 w-3.5 text-[#4C8DFF]" />
               <span>AI Knowledge Stream</span>
@@ -125,9 +125,9 @@ export default function ProjectPreview({
           </span>
         </div>
 
-        <div className="my-3 grid grid-cols-12 gap-2.5">
+        <div className="my-3 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-12">
           {/* GPS Map Element */}
-          <div className="col-span-6 relative overflow-hidden rounded-lg border border-white/[0.07] bg-[#101827]/90 p-2.5">
+          <div className="relative overflow-hidden rounded-lg border border-white/[0.07] bg-[#101827]/90 p-2.5 min-[380px]:col-span-6">
             <div className="flex items-center justify-between text-[10px] text-[#9CA8B8]">
               <span>Live GPS Map</span>
               <MapPin className="h-3 w-3 text-[#4C8DFF]" />
@@ -142,7 +142,7 @@ export default function ProjectPreview({
           </div>
 
           {/* Gemini AI Triage & Routing */}
-          <div className="col-span-6 flex flex-col justify-between space-y-2">
+          <div className="flex flex-col justify-between space-y-2 min-[380px]:col-span-6">
             <div className="rounded-lg border border-white/[0.07] bg-[#101827]/90 p-2.5">
               <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#9270FF]">
                 <Sparkles className="h-3 w-3" />
@@ -193,9 +193,9 @@ export default function ProjectPreview({
         </span>
       </div>
 
-      <div className="my-3 grid grid-cols-12 gap-2.5">
+      <div className="my-3 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-12">
         {/* Item Listing Card */}
-        <div className="col-span-7 flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3">
+        <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3 min-[380px]:col-span-7">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-[#F5F7FA]">
               Community Item
@@ -217,7 +217,7 @@ export default function ProjectPreview({
         </div>
 
         {/* PIN + QR Handover */}
-        <div className="col-span-5 flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3">
+        <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3 min-[380px]:col-span-5">
           <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#9270FF]">
             <QrCode className="h-3.5 w-3.5" />
             <span>Handover</span>

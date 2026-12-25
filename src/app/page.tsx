@@ -14,7 +14,7 @@ export default function Home() {
     <div className="relative min-h-screen bg-[#080B12] text-[#F5F7FA]">
       <CursorGlow />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Skills />
