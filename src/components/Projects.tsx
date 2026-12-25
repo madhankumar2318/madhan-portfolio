@@ -111,18 +111,13 @@ export default function Projects() {
                             isReversed ? "lg:order-1" : "lg:order-2"
                           }`}
                         >
-                          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                            <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-[#4C8DFF]">
-                              <Layers
-                                className="h-3.5 w-3.5"
-                                aria-hidden="true"
-                              />
-                              PROJECT {project.number}
-                            </span>
-                            <span className="text-xs text-[#9CA8B8]">
-                              {project.subtitle}
-                            </span>
-                          </div>
+                          <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-[#4C8DFF]">
+                            <Layers
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                            PROJECT {project.number}
+                          </span>
 
                           <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-[#F5F7FA] sm:text-[26px]">
                             {project.title}

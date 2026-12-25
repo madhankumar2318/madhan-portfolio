@@ -30,7 +30,6 @@ export interface ProjectItem {
   id: string;
   number: string;
   title: string;
-  subtitle: string;
   overview: string;
   purpose: string;
   features: string[];
@@ -148,7 +147,6 @@ export const PORTFOLIO_DATA = {
       id: "autonomous-ai-knowledge-worker",
       number: "01",
       title: "Autonomous AI Knowledge Worker",
-      subtitle: "Real-Time Retrieval & Document Intelligence Platform",
       overview:
         "An AI-powered interactive knowledge platform that combines real-time information retrieval, intelligent chat, and document-based question answering.",
       purpose:
@@ -175,7 +173,6 @@ export const PORTFOLIO_DATA = {
       id: "ai-grievance-system",
       number: "02",
       title: "AI Grievance System",
-      subtitle: "Civic Complaint Triage & Role-Based Resolution Portal",
       overview:
         "A full-stack civic grievance management portal with AI-powered complaint processing and role-based access control.",
       purpose:
@@ -209,7 +206,6 @@ export const PORTFOLIO_DATA = {
       id: "circlelend",
       number: "03",
       title: "CircleLend",
-      subtitle: "Trusted Neighborhood Peer-to-Peer Item Sharing",
       overview:
         "A community lending web application that allows neighbors to safely borrow and lend everyday items.",
       purpose:
