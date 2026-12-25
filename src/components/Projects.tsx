@@ -82,9 +82,28 @@ export default function Projects() {
                   />
                   <div className="relative overflow-hidden rounded-[22.5px] bg-[#050C1F]">
                     <div className="glass-panel rounded-[22.5px] p-5 sm:p-6 lg:p-7">
-                      {/* Upper Two-Column Body: Visual Preview + Project Details */}
-                      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-                        {/* Visual Preview (7 columns for sharper inline UI clarity) */}
+                      {/* Top Header Band: Project Number, Single-Line Title & Overview */}
+                      <div className="border-b border-white/[0.08] pb-5">
+                        <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-[#4C8DFF]">
+                          <Layers
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                          PROJECT {project.number}
+                        </span>
+
+                        <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#F5F7FA] sm:text-[26px]">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#F5F7FA]/90 sm:text-[15px]">
+                          {project.overview}
+                        </p>
+                      </div>
+
+                      {/* Balanced Middle Row: Visual Preview + Purpose & Key Features */}
+                      <div className="mt-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+                        {/* Visual Preview (7 columns for crisp UI clarity) */}
                         <div
                           className={`lg:col-span-7 ${
                             isReversed ? "lg:order-2" : "lg:order-1"
@@ -93,33 +112,17 @@ export default function Projects() {
                           <ProjectPreview project={project} />
                         </div>
 
-                        {/* Project Details & Key Features */}
+                        {/* Purpose & Key Features (5 columns, matched height to preview) */}
                         <div
                           className={`lg:col-span-5 ${
                             isReversed ? "lg:order-1" : "lg:order-2"
                           }`}
                         >
-                          <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-[#4C8DFF]">
-                            <Layers
-                              className="h-3.5 w-3.5"
-                              aria-hidden="true"
-                            />
-                            PROJECT {project.number}
-                          </span>
-
-                          <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-[#F5F7FA] sm:text-[26px]">
-                            {project.title}
-                          </h3>
-
-                          <p className="mt-3 text-sm leading-relaxed text-[#F5F7FA]/90 sm:text-[15px]">
-                            {project.overview}
-                          </p>
-
-                          <p className="mt-2 text-xs leading-relaxed text-[#9CA8B8] sm:text-[13.5px]">
+                          <p className="text-sm leading-relaxed text-[#9CA8B8]">
                             {project.purpose}
                           </p>
 
-                          <div className="mt-5">
+                          <div className="mt-4">
                             <h4 className="font-mono text-[11px] font-medium tracking-wider text-[#9CA8B8] uppercase">
                               Key Features
                             </h4>
