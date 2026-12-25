@@ -25,6 +25,9 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
     ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
     : project.id;
 
+  const aspectClass =
+    project.imageAspect === "standard" ? "aspect-[4/3]" : "aspect-[19/10]";
+
   return (
     <>
       <div className="overflow-hidden rounded-2xl border border-[#7698FF]/18 bg-[#040917] shadow-[0_20px_50px_rgba(2,6,18,0.6)]">
@@ -58,7 +61,7 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
           aria-label={`View full screenshot of ${project.title}`}
           className="group/img relative block w-full overflow-hidden bg-[#040917] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4C8DFF]"
         >
-          <div className="relative aspect-[19/10] w-full">
+          <div className={`relative w-full ${aspectClass}`}>
             <Image
               src={project.imageSrc}
               alt={project.imageAlt}
@@ -118,7 +121,9 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
               </div>
             </div>
 
-            <div className="relative aspect-[19/10] w-full bg-[#040917]">
+            <div
+              className={`relative w-full max-h-[82vh] bg-[#040917] ${aspectClass}`}
+            >
               <Image
                 src={project.imageSrc}
                 alt={project.imageAlt}

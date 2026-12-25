@@ -39,6 +39,7 @@ export interface ProjectItem {
   liveUrl: string | null;
   imageSrc: string;
   imageAlt: string;
+  imageAspect?: "wide" | "standard";
   previewType: "ai-knowledge" | "ai-grievance" | "circlelend";
 }
 
@@ -221,7 +222,8 @@ export const PORTFOLIO_DATA = {
       liveUrl: "https://circlelend.vercel.app/",
       imageSrc: "/images/project-circlelend.jpg",
       imageAlt:
-        "CircleLend neighborhood sharing platform showing item browse feed, location radius filter, and category filters",
+        "CircleLend neighborhood sharing platform showing hero banner, radius filter, and item cards including Ladder, SS Bat, iPhone 17, and DSLR Camera",
+      imageAspect: "standard",
       previewType: "circlelend",
     },
   ] satisfies ProjectItem[],
