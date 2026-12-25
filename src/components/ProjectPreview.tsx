@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ExternalLink, Maximize2, X } from "lucide-react";
+import { ExternalLink, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 
 interface ProjectPreviewProps {
@@ -28,35 +28,13 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
   return (
     <>
       <div className="overflow-hidden rounded-2xl border border-[#7698FF]/18 bg-[#040917] shadow-[0_20px_50px_rgba(2,6,18,0.6)] transition-colors duration-300 hover:border-[#4C8DFF]/45">
-        {/* Sleek Dark Browser Window Chrome */}
-        <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#071127]/90 px-3.5 py-2.5">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          </div>
-
-          <span className="truncate rounded-md border border-white/[0.06] bg-[#040917]/80 px-2.5 py-0.5 font-mono text-[10px] text-[#9CA8B8]">
-            {domain}
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(true)}
-            aria-label={`Expand ${project.title} preview`}
-            title="Expand preview"
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[#9CA8B8] transition-colors hover:bg-white/10 hover:text-[#F5F7FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
-          >
-            <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
-
         {/* Full Uncropped Project Screenshot (exact natural aspect ratio & crisp downscaling) */}
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label={`View full screenshot of ${project.title}`}
-          className="block w-full overflow-hidden bg-[#040917] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4C8DFF]"
+          title={`View full preview of ${project.title}`}
+          className="block w-full cursor-pointer overflow-hidden bg-[#040917] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4C8DFF]"
         >
           <Image
             src={project.imageSrc}
