@@ -16,8 +16,12 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-28"
+      className="relative scroll-mt-24 py-20 sm:py-28"
     >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4C8DFF]/22 to-transparent"
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -59,7 +63,7 @@ export default function Experience() {
               >
                 {/* Timeline node */}
                 <span
-                  className="absolute -left-[22px] top-7 flex h-4 w-4 items-center justify-center rounded-full border border-[#4C8DFF] bg-[#080B12] shadow-[0_0_14px_rgba(76,141,255,0.65)] sm:-left-[34px]"
+                  className="absolute -left-[22px] top-7 flex h-4 w-4 items-center justify-center rounded-full border border-[#4C8DFF] bg-[#040917] shadow-[0_0_14px_rgba(76,141,255,0.65)] sm:-left-[34px]"
                   aria-hidden="true"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#4C8DFF]" />

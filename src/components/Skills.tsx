@@ -22,8 +22,12 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative scroll-mt-24 border-t border-white/[0.06] bg-[#101827]/25 py-20 sm:py-28"
+      className="relative scroll-mt-24 py-20 sm:py-28"
     >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/22 to-transparent"
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -57,7 +61,7 @@ export default function Skills() {
                 <div className="glass-panel group/card flex h-full flex-col rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/35 sm:p-6">
                   <div>
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#080B12]/70 transition-transform duration-300 group-hover/card:scale-110 group-hover/card:border-[#4C8DFF]/40">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7698FF]/15 bg-[#040917]/80 transition-transform duration-300 group-hover/card:scale-110 group-hover/card:border-[#4C8DFF]/40">
                         {CATEGORY_ICONS[group.category] ?? (
                           <Code2 className="h-5 w-5 text-[#4C8DFF]" />
                         )}
@@ -75,7 +79,7 @@ export default function Skills() {
                     {group.items.map((skill) => (
                       <div
                         key={skill}
-                        className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#080B12]/65 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/45"
+                        className="flex items-center gap-3 rounded-xl border border-[#7698FF]/15 bg-[#040917]/75 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/45"
                       >
                         <span
                           className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C8DFF]"

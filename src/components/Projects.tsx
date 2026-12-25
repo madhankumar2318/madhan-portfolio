@@ -18,8 +18,12 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-24 border-t border-white/[0.06] bg-[#101827]/25 py-20 sm:py-28"
+      className="relative scroll-mt-24 py-20 sm:py-28"
     >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/22 to-transparent"
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -133,7 +137,7 @@ export default function Projects() {
                                     className={`min-h-[30px] rounded-lg border px-2.5 py-1 font-mono text-xs transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] ${
                                       isSelected
                                         ? "border-[#4C8DFF] bg-[#4C8DFF]/20 text-[#F5F7FA] shadow-[0_0_16px_rgba(76,141,255,0.25)]"
-                                        : "border-white/10 bg-[#080B12]/70 text-[#F5F7FA] hover:border-[#4C8DFF]/45 hover:bg-[#4C8DFF]/10"
+                                        : "border-[#7698FF]/15 bg-[#040917]/75 text-[#F5F7FA] hover:border-[#4C8DFF]/45 hover:bg-[#4C8DFF]/10"
                                     }`}
                                   >
                                     {tech}
@@ -195,7 +199,7 @@ export default function Projects() {
                                 href={project.liveUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-4 py-2 text-xs font-semibold text-[#080B12] transition-all hover:bg-[#669eff] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-4 py-2 text-xs font-semibold text-[#040917] transition-all hover:bg-[#669eff] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                               >
                                 <span>Live Demo</span>
                                 <ExternalLink

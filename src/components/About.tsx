@@ -8,8 +8,12 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-28"
+      className="relative scroll-mt-24 py-20 sm:py-28"
     >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4C8DFF]/22 to-transparent"
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

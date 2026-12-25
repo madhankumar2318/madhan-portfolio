@@ -49,8 +49,12 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 border-t border-white/[0.06] bg-[#101827]/25 py-20 sm:py-28"
+      className="relative scroll-mt-24 py-20 sm:py-28"
     >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/22 to-transparent"
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -71,7 +75,7 @@ export default function Contact() {
           {/* Contact Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             <div className="glass-panel flex items-center gap-4 rounded-2xl p-5 sm:col-span-2 lg:col-span-1">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080B12]/70">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
                 <User className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />
               </div>
               <div>
@@ -88,7 +92,7 @@ export default function Contact() {
               href={`mailto:${PORTFOLIO_DATA.personal.email}`}
               className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080B12]/70">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
                 <Mail className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -105,7 +109,7 @@ export default function Contact() {
               href={PORTFOLIO_DATA.personal.phoneHref}
               className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080B12]/70">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
                 <Phone className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />
               </div>
               <div>
@@ -222,7 +226,7 @@ export default function Contact() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Recruiter / Hiring Manager"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#080B12]/80 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
                     required
                   />
                 </div>
@@ -240,7 +244,7 @@ export default function Contact() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#080B12]/80 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
                     required
                   />
                 </div>
@@ -259,7 +263,7 @@ export default function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share details about the role or project..."
-                  className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-[#080B12]/80 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                  className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
                   required
                 />
               </div>
@@ -286,7 +290,7 @@ export default function Contact() {
               <div className="mt-6 flex justify-end">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-6 py-2.5 text-sm font-semibold text-[#080B12] shadow-[0_8px_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-6 py-2.5 text-sm font-semibold text-[#040917] shadow-[0_8px_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Send Message</span>

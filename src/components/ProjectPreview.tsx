@@ -21,7 +21,7 @@ export default function ProjectPreview({
 }) {
   if (type === "ai-knowledge") {
     return (
-      <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#080B12] p-4 shadow-inner">
+      <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#040917] p-4 shadow-inner">
         {/* Top Window Chrome */}
         <div className="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
           <div className="flex items-center gap-1.5">
@@ -42,7 +42,7 @@ export default function ProjectPreview({
         <div className="my-3 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-12">
           {/* Left RAG & Live Feeds */}
           <div className="space-y-2 min-[380px]:col-span-5">
-            <div className="rounded-lg border border-white/[0.07] bg-[#101827]/80 p-2.5">
+            <div className="rounded-lg border border-white/[0.07] bg-[#071127]/85 p-2.5">
               <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#4C8DFF]">
                 <FileSearch className="h-3 w-3" />
                 <span>RAG Index</span>
@@ -53,7 +53,7 @@ export default function ProjectPreview({
               </div>
             </div>
 
-            <div className="rounded-lg border border-white/[0.07] bg-[#101827]/80 p-2.5">
+            <div className="rounded-lg border border-white/[0.07] bg-[#071127]/85 p-2.5">
               <div className="flex items-center justify-between text-[10px] text-[#9CA8B8]">
                 <span className="inline-flex items-center gap-1">
                   <Activity className="h-3 w-3 text-[#9270FF]" />
@@ -72,7 +72,7 @@ export default function ProjectPreview({
           </div>
 
           {/* Right Streaming AI Chat */}
-          <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3 min-[380px]:col-span-7">
+          <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#071127]/95 p-3 min-[380px]:col-span-7">
             <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#F5F7FA]">
               <Bot className="h-3.5 w-3.5 text-[#4C8DFF]" />
               <span>AI Knowledge Stream</span>
@@ -81,7 +81,7 @@ export default function ProjectPreview({
               <div className="ml-auto w-4/5 rounded-lg bg-[#4C8DFF]/20 px-2.5 py-1.5 text-[10px] text-[#F5F7FA]">
                 Summarize Q3 report &amp; market news
               </div>
-              <div className="w-11/12 rounded-lg border border-white/[0.06] bg-[#080B12]/80 px-2.5 py-2 text-[10px] leading-relaxed text-[#9CA8B8]">
+              <div className="w-11/12 rounded-lg border border-white/[0.06] bg-[#040917]/80 px-2.5 py-2 text-[10px] leading-relaxed text-[#9CA8B8]">
                 <span className="inline-flex items-center gap-1 text-[#9270FF]">
                   <Sparkles className="h-2.5 w-2.5" /> Synthesizing 3 sources...
                 </span>
@@ -91,7 +91,7 @@ export default function ProjectPreview({
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-between rounded-md border border-white/[0.06] bg-[#080B12] px-2 py-1 text-[10px] text-[#9CA8B8]">
+            <div className="flex items-center justify-between rounded-md border border-white/[0.06] bg-[#040917] px-2 py-1 text-[10px] text-[#9CA8B8]">
               <span className="inline-flex items-center gap-1">
                 <Newspaper className="h-3 w-3 text-[#4C8DFF]" />
                 News + Web Search
@@ -112,7 +112,7 @@ export default function ProjectPreview({
 
   if (type === "ai-grievance") {
     return (
-      <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#080B12] p-4 shadow-inner">
+      <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#040917] p-4 shadow-inner">
         <div className="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-[#4C8DFF]" />
@@ -127,13 +127,13 @@ export default function ProjectPreview({
 
         <div className="my-3 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-12">
           {/* GPS Map Element */}
-          <div className="relative overflow-hidden rounded-lg border border-white/[0.07] bg-[#101827]/90 p-2.5 min-[380px]:col-span-6">
+          <div className="relative overflow-hidden rounded-lg border border-white/[0.07] bg-[#071127]/95 p-2.5 min-[380px]:col-span-6">
             <div className="flex items-center justify-between text-[10px] text-[#9CA8B8]">
               <span>Live GPS Map</span>
               <MapPin className="h-3 w-3 text-[#4C8DFF]" />
             </div>
             {/* Subtle Map Grid */}
-            <div className="relative mt-2 h-24 rounded border border-white/[0.05] bg-[#080B12]/90 p-2">
+            <div className="relative mt-2 h-24 rounded border border-white/[0.05] bg-[#040917]/90 p-2">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(76,141,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(76,141,255,0.08)_1px,transparent_1px)] bg-[size:16px_16px]" />
               <span className="absolute top-4 left-5 h-2.5 w-2.5 rounded-full bg-[#4C8DFF] shadow-[0_0_10px_#4C8DFF]" />
               <span className="absolute right-6 bottom-5 h-2.5 w-2.5 rounded-full bg-[#9270FF] shadow-[0_0_10px_#9270FF]" />
@@ -143,7 +143,7 @@ export default function ProjectPreview({
 
           {/* Gemini AI Triage & Routing */}
           <div className="flex flex-col justify-between space-y-2 min-[380px]:col-span-6">
-            <div className="rounded-lg border border-white/[0.07] bg-[#101827]/90 p-2.5">
+            <div className="rounded-lg border border-white/[0.07] bg-[#071127]/95 p-2.5">
               <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#9270FF]">
                 <Sparkles className="h-3 w-3" />
                 <span>Gemini AI Triage</span>
@@ -158,7 +158,7 @@ export default function ProjectPreview({
               </div>
             </div>
 
-            <div className="rounded-lg border border-white/[0.07] bg-[#101827]/90 p-2.5">
+            <div className="rounded-lg border border-white/[0.07] bg-[#071127]/95 p-2.5">
               <div className="flex items-center justify-between text-[10px] text-[#F5F7FA]">
                 <span className="inline-flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3 text-emerald-400" />
@@ -182,7 +182,7 @@ export default function ProjectPreview({
   }
 
   return (
-    <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#080B12] p-4 shadow-inner">
+    <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#040917] p-4 shadow-inner">
       <div className="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
         <span className="font-mono text-[10px] text-[#F5F7FA]">
           circlelend · neighborhood
@@ -195,7 +195,7 @@ export default function ProjectPreview({
 
       <div className="my-3 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-12">
         {/* Item Listing Card */}
-        <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3 min-[380px]:col-span-7">
+        <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#071127]/95 p-3 min-[380px]:col-span-7">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold text-[#F5F7FA]">
               Community Item
@@ -217,12 +217,12 @@ export default function ProjectPreview({
         </div>
 
         {/* PIN + QR Handover */}
-        <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101827]/90 p-3 min-[380px]:col-span-5">
+        <div className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#071127]/95 p-3 min-[380px]:col-span-5">
           <div className="flex items-center gap-1.5 text-[10px] font-medium text-[#9270FF]">
             <QrCode className="h-3.5 w-3.5" />
             <span>Handover</span>
           </div>
-          <div className="my-2 flex flex-col items-center justify-center rounded-md border border-dashed border-white/15 bg-[#080B12] py-2.5">
+          <div className="my-2 flex flex-col items-center justify-center rounded-md border border-dashed border-white/15 bg-[#040917] py-2.5">
             <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#4C8DFF]">
               6-DIGIT
             </span>

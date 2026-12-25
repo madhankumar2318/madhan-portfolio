@@ -20,7 +20,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#080B12] py-10">
+    <footer className="relative bg-[#040917]/90 py-10">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4C8DFF]/22 to-transparent"
+        aria-hidden="true"
+      />
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
         <div>
           <p className="text-base font-semibold text-[#F5F7FA]">
@@ -35,7 +39,7 @@ export default function Footer() {
           <a
             href={`mailto:${PORTFOLIO_DATA.personal.email}`}
             aria-label="Email Madhan Kumar S"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#061026]/80 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -46,7 +50,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#061026]/80 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
             >
               <LinkedinIcon className="h-4 w-4" />
             </a>
@@ -58,7 +62,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#9270FF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#061026]/80 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#9270FF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
             >
               <GithubIcon className="h-4 w-4" />
             </a>
@@ -70,7 +74,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LeetCode Profile"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#061026]/80 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
             >
               <LeetcodeIcon className="h-4 w-4" />
             </a>
@@ -80,7 +84,7 @@ export default function Footer() {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/10 bg-[#101827]/70 px-3.5 text-xs font-medium text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/10 bg-[#061026]/80 px-3.5 text-xs font-medium text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
           >
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Top</span>

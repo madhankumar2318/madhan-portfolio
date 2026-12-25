@@ -64,7 +64,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4C8DFF] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#080B12]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4C8DFF] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#040917]"
       >
         Skip to main content
       </a>
@@ -74,7 +74,7 @@ export default function Navbar() {
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
             ? "glass-nav"
-            : "border border-white/[0.06] bg-[#080B12]/45 backdrop-blur-md"
+            : "border border-[#7698FF]/12 bg-[#040917]/50 backdrop-blur-md"
         }`}
       >
         {/* Brand Monogram */}
@@ -127,7 +127,7 @@ export default function Navbar() {
           <a
             href={PORTFOLIO_DATA.personal.resumePath}
             download="Madhan_Kumar_S_Resume.pdf"
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#4C8DFF] px-3 py-2 text-xs font-semibold text-[#080B12] shadow-[0_0_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] hover:shadow-[0_0_28px_rgba(76,141,255,0.45)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:gap-2 sm:px-4"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#4C8DFF] px-3 py-2 text-xs font-semibold text-[#040917] shadow-[0_0_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] hover:shadow-[0_0_28px_rgba(76,141,255,0.45)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:gap-2 sm:px-4"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>
