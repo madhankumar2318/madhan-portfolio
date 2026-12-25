@@ -9,6 +9,44 @@ interface ResumeModalProps {
   onClose: () => void;
 }
 
+const RESUME_PDF_PROJECTS = [
+  {
+    title: "Autonomous AI Knowledge Worker",
+    stack: "Spring Boot, Next.js, TypeScript, Docker, RAG, Render",
+    bullets: [
+      "Built an interactive dashboard using Next.js for live news, stock tracking, and web search.",
+      "Implemented real-time AI chat streaming and RAG document search to extract insights from uploaded files.",
+      "Developed secure RESTful APIs with Spring Boot and PostgreSQL, containerized using Docker.",
+    ],
+  },
+  {
+    title: "AI Grievance System",
+    stack: "Spring Boot, Next.js, TypeScript, React, Supabase, Vercel",
+    bullets: [
+      "Built a full-stack civic portal with role-based access for Citizens, Officers, Collectors, and Chief, secured with BCrypt, JWT, and Supabase RLS.",
+      "Integrated Google Gemini AI to analyze complaint text and photos for automated 5-department routing, priority tagging, and duplicate detection.",
+      "Designed Supabase PostgreSQL data models with real-time in-app notifications, live GPS map tracking, Before-and-After proof, and PDF reports.",
+    ],
+  },
+  {
+    title: "CircleLend",
+    stack: "Spring Boot, React, Tailwind CSS, REST APIs, JWT",
+    bullets: [
+      "Built a full-stack community lending web app using Spring Boot, React, and PostgreSQL so neighbors can safely borrow and lend everyday items.",
+      "Added location radius filtering, date-conflict checks, and 6-digit PIN/QR handover verification with downloadable PDF receipts.",
+      "Secured REST APIs with JWT authentication, email password reset, and live camera/photo condition snapshots for deposit protection.",
+    ],
+  },
+] as const;
+
+function PdfSectionHeading({ title }: { title: string }) {
+  return (
+    <h4 className="border-b border-[#1F2937] pb-0.5 text-[11px] font-bold tracking-[0.08em] text-[#111827] uppercase">
+      {title}
+    </h4>
+  );
+}
+
 export default function ResumeModal({ open, onClose }: ResumeModalProps) {
   const onCloseRef = useRef(onClose);
 
@@ -35,7 +73,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
 
   if (!open) return null;
 
-  const { personal, education, skills, experience, projects, certifications } =
+  const { personal, socials, education, skills, experience, certifications } =
     PORTFOLIO_DATA;
 
   return (
@@ -106,103 +144,164 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
           />
         </div>
 
-        {/* Mobile Structured Resume View (mobile browsers do not reliably render inline PDF iframes) */}
-        <div className="flex-1 space-y-4 overflow-y-auto p-4 text-left sm:hidden">
-          <div className="rounded-xl border border-white/10 bg-[#040917]/80 p-4">
-            <h3 className="text-base font-bold text-[#F5F7FA]">
-              {personal.displayName}
-            </h3>
-            <p className="mt-0.5 text-xs font-medium text-[#4C8DFF]">
-              {personal.primaryRole}
-            </p>
-            <p className="mt-2 font-mono text-[11px] text-[#9CA8B8]">
-              {personal.phone} · {personal.email}
-            </p>
-          </div>
+        {/* Mobile White-Paper PDF Sheet Preview (mobile browsers cannot render inline PDF iframes) */}
+        <div className="flex-1 overflow-y-auto bg-[#161D31] p-2.5 sm:hidden">
+          <div
+            className="mx-auto rounded-sm bg-white p-4 text-[#111827] shadow-[0_12px_36px_rgba(0,0,0,0.65)] ring-1 ring-black/15"
+            style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+          >
+            {/* PDF Header */}
+            <div className="text-center">
+              <h3 className="text-lg font-bold tracking-tight text-[#111827]">
+                {personal.displayName}
+              </h3>
+              <p className="mt-1 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] leading-snug text-[#1F2937]">
+                <span>{personal.phone}</span>
+                <span aria-hidden="true">|</span>
+                <a
+                  href={`mailto:${personal.email}`}
+                  className="underline decoration-[#374151]/60 underline-offset-2"
+                >
+                  {personal.email}
+                </a>
+                {socials.linkedin.url && (
+                  <>
+                    <span aria-hidden="true">|</span>
+                    <a
+                      href={socials.linkedin.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#374151]/60 underline-offset-2"
+                    >
+                      LinkedIn
+                    </a>
+                  </>
+                )}
+                {socials.github.url && (
+                  <>
+                    <span aria-hidden="true">|</span>
+                    <a
+                      href={socials.github.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-[#374151]/60 underline-offset-2"
+                    >
+                      GitHub
+                    </a>
+                  </>
+                )}
+                <span aria-hidden="true">|</span>
+                <a
+                  href="#home"
+                  onClick={onClose}
+                  className="underline decoration-[#374151]/60 underline-offset-2"
+                >
+                  Portfolio
+                </a>
+              </p>
+            </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#040917]/75 p-4">
-            <h4 className="font-mono text-[11px] font-semibold tracking-wider text-[#4C8DFF] uppercase">
-              Education
-            </h4>
-            <div className="mt-2 space-y-2.5 text-xs">
+            {/* Education */}
+            <div className="mt-3.5 space-y-1.5">
+              <PdfSectionHeading title="Education" />
               {education.map((edu) => (
-                <div key={edu.institution}>
-                  <p className="font-semibold text-[#F5F7FA]">
-                    {edu.institution}
-                  </p>
-                  <p className="text-[#9CA8B8]">
-                    {edu.degree} ({edu.score}) · {edu.period}
-                  </p>
+                <div key={edu.institution} className="text-[10.5px] leading-snug">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-bold text-[#111827]">
+                      {edu.institution}
+                    </span>
+                    <span className="shrink-0 text-[10px] text-[#374151]">
+                      {edu.location}
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-2 italic text-[#374151]">
+                    <span>
+                      {edu.degree === "Higher Secondary & Secondary Education"
+                        ? edu.score
+                        : `${edu.degree} — ${edu.score}`}
+                    </span>
+                    <span className="shrink-0 text-[10px]">{edu.period}</span>
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#040917]/75 p-4">
-            <h4 className="font-mono text-[11px] font-semibold tracking-wider text-[#4C8DFF] uppercase">
-              Technical Skills
-            </h4>
-            <div className="mt-2 space-y-1 text-xs text-[#9CA8B8]">
-              {skills.map((group) => (
-                <p key={group.category}>
-                  <span className="font-semibold text-[#F5F7FA]">
-                    {group.category}:
-                  </span>{" "}
-                  {group.items.join(", ")}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-white/10 bg-[#040917]/75 p-4">
-            <h4 className="font-mono text-[11px] font-semibold tracking-wider text-[#4C8DFF] uppercase">
-              Experience
-            </h4>
-            {experience.map((exp) => (
-              <div key={exp.company} className="mt-2 text-xs">
-                <p className="font-semibold text-[#F5F7FA]">
-                  {exp.role} — {exp.company}
-                </p>
-                <p className="text-[#9CA8B8]">
-                  {exp.duration} · {exp.location}
-                </p>
-                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[#9CA8B8]">
-                  {exp.responsibilities.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+            {/* Technical Skills */}
+            <div className="mt-3 space-y-1">
+              <PdfSectionHeading title="Technical Skills" />
+              <div className="space-y-0.5 text-[10.5px] leading-snug text-[#1F2937]">
+                {skills.map((group) => (
+                  <p key={group.category}>
+                    <span className="font-bold text-[#111827]">
+                      {group.category === "Programming Languages"
+                        ? "Languages"
+                        : group.category}
+                      :
+                    </span>{" "}
+                    {group.items.join(", ")}
+                  </p>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#040917]/75 p-4">
-            <h4 className="font-mono text-[11px] font-semibold tracking-wider text-[#4C8DFF] uppercase">
-              Projects
-            </h4>
-            <div className="mt-2 space-y-2 text-xs">
-              {projects.map((proj) => (
-                <div key={proj.id}>
-                  <p className="font-semibold text-[#F5F7FA]">{proj.title}</p>
-                  <p className="text-[#9CA8B8]">{proj.stack.join(", ")}</p>
+            {/* Experience */}
+            <div className="mt-3 space-y-1.5">
+              <PdfSectionHeading title="Experience" />
+              {experience.map((exp) => (
+                <div key={exp.company} className="text-[10.5px] leading-snug">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-bold text-[#111827]">
+                      {exp.role}
+                    </span>
+                    <span className="shrink-0 text-[10px] text-[#374151]">
+                      {exp.duration}
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-2 italic text-[#374151]">
+                    <span>{exp.company}</span>
+                    <span className="shrink-0 text-[10px]">{exp.location}</span>
+                  </div>
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[10px] text-[#1F2937]">
+                    {exp.responsibilities.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
-          </div>
 
-          <div className="rounded-xl border border-white/10 bg-[#040917]/75 p-4">
-            <h4 className="font-mono text-[11px] font-semibold tracking-wider text-[#4C8DFF] uppercase">
-              Certifications
-            </h4>
-            <ul className="mt-2 space-y-1 text-xs text-[#9CA8B8]">
-              {certifications.map((cert) => (
-                <li key={cert.title}>
-                  <span className="font-semibold text-[#F5F7FA]">
-                    {cert.title}
-                  </span>{" "}
-                  — {cert.issuer}
-                </li>
+            {/* Projects */}
+            <div className="mt-3 space-y-2">
+              <PdfSectionHeading title="Projects" />
+              {RESUME_PDF_PROJECTS.map((proj) => (
+                <div key={proj.title} className="text-[10.5px] leading-snug">
+                  <p className="font-bold text-[#111827]">{proj.title}</p>
+                  <p className="italic text-[10px] text-[#374151]">
+                    {proj.stack}
+                  </p>
+                  <ul className="mt-0.5 list-disc space-y-0.5 pl-4 text-[10px] text-[#1F2937]">
+                    {proj.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
+
+            {/* Certifications */}
+            <div className="mt-3 space-y-1">
+              <PdfSectionHeading title="Certifications" />
+              <div className="space-y-0.5 text-[10.5px] leading-snug text-[#1F2937]">
+                {certifications.map((cert) => (
+                  <p key={cert.title}>
+                    <span className="font-bold text-[#111827]">
+                      {cert.title}
+                    </span>{" "}
+                    — {cert.issuer}
+                  </p>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
