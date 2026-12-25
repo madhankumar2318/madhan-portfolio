@@ -99,19 +99,19 @@ export default function Projects() {
                   />
                   <div className="relative overflow-hidden rounded-[22.5px] bg-[#050C1F]">
                     <div className="glass-panel rounded-[22.5px] p-4 sm:p-8">
-                    <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+                    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
                       {/* Visual Preview Column */}
                       <div
-                        className={`overflow-hidden rounded-xl lg:col-span-5 ${
+                        className={`lg:col-span-6 ${
                           index % 2 === 1 ? "lg:order-2" : ""
                         }`}
                       >
-                        <ProjectPreview type={project.previewType} />
+                        <ProjectPreview project={project} />
                       </div>
 
                         {/* Details Column */}
                         <div
-                          className={`flex flex-col justify-between lg:col-span-7 ${
+                          className={`flex flex-col justify-between lg:col-span-6 ${
                             index % 2 === 1 ? "lg:order-1" : ""
                           }`}
                         >

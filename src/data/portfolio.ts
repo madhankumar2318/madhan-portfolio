@@ -37,6 +37,8 @@ export interface ProjectItem {
   stack: string[];
   githubUrl: string | null;
   liveUrl: string | null;
+  imageSrc: string;
+  imageAlt: string;
   previewType: "ai-knowledge" | "ai-grievance" | "circlelend";
 }
 
@@ -160,6 +162,9 @@ export const PORTFOLIO_DATA = {
       stack: ["Spring Boot", "Next.js", "TypeScript", "Docker", "RAG", "Render"],
       githubUrl: "https://github.com/madhankumar2318/Autonomous-AI-Knowledge-worker",
       liveUrl: "https://autonomous-ai-knowledge-worker.vercel.app/",
+      imageSrc: "/images/project-ai-knowledge.jpg",
+      imageAlt:
+        "Autonomous AI Knowledge Worker dashboard showing live tech news, category filters, and AI assistant interface",
       previewType: "ai-knowledge",
     },
     {
@@ -189,6 +194,9 @@ export const PORTFOLIO_DATA = {
       ],
       githubUrl: "https://github.com/madhankumar2318/Ai-Grievance-System",
       liveUrl: "https://ai-grievance-system-beta.vercel.app/",
+      imageSrc: "/images/project-ai-grievance.jpg",
+      imageAlt:
+        "AI Grievance System role-based access portal for Citizen User, Authority Officer, and Chief Admin",
       previewType: "ai-grievance",
     },
     {
@@ -211,6 +219,9 @@ export const PORTFOLIO_DATA = {
       stack: ["Spring Boot", "React", "Tailwind CSS", "REST APIs", "JWT"],
       githubUrl: "https://github.com/madhankumar2318/CircleLend",
       liveUrl: "https://circlelend.vercel.app/",
+      imageSrc: "/images/project-circlelend.jpg",
+      imageAlt:
+        "CircleLend neighborhood sharing platform showing item browse feed, location radius filter, and category filters",
       previewType: "circlelend",
     },
   ] satisfies ProjectItem[],
