@@ -5,7 +5,6 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import {
   ContactShadows,
   Environment,
-  Float,
   Lightformer,
   OrbitControls,
   RoundedBox,
@@ -84,33 +83,33 @@ function drawCodeScreen(
 
   // Subtle top title bar
   ctx.fillStyle = "#0F172A";
-  ctx.fillRect(0, 0, width, 40);
+  ctx.fillRect(0, 0, width, 52);
   ctx.fillStyle = "rgba(255,255,255,0.06)";
-  ctx.fillRect(0, 39, width, 1);
+  ctx.fillRect(0, 51, width, 1.5);
 
   // Window control dots
   const dotColors = ["#ef4444", "#f59e0b", "#10b981"];
   dotColors.forEach((c, idx) => {
     ctx.beginPath();
-    ctx.arc(24 + idx * 18, 20, 4.5, 0, Math.PI * 2);
+    ctx.arc(32 + idx * 24, 26, 6, 0, Math.PI * 2);
     ctx.fillStyle = c;
     ctx.fill();
   });
 
   // File tab
   ctx.fillStyle = "#1E293B";
-  ctx.fillRect(96, 8, 210, 32);
+  ctx.fillRect(126, 10, 280, 42);
   ctx.fillStyle = "#4C8DFF";
-  ctx.fillRect(96, 8, 210, 2);
-  ctx.font = "500 13px monospace";
-  ctx.fillStyle = "#E2E8F0";
-  ctx.fillText("AiKnowledgeController.java", 112, 29);
+  ctx.fillRect(126, 10, 280, 3);
+  ctx.font = "600 17px monospace";
+  ctx.fillStyle = "#F1F5F9";
+  ctx.fillText("AiKnowledgeController.java", 148, 37);
 
   // Left minimal file explorer sidebar
   ctx.fillStyle = "#0A101D";
-  ctx.fillRect(0, 40, 128, height - 40);
+  ctx.fillRect(0, 52, 172, height - 52);
   ctx.fillStyle = "rgba(255,255,255,0.05)";
-  ctx.fillRect(127, 40, 1, height - 40);
+  ctx.fillRect(171, 52, 1.5, height - 52);
 
   const files = [
     "src/main/java",
@@ -121,38 +120,36 @@ function drawCodeScreen(
     "application.yml",
     "Dockerfile",
   ];
-  ctx.font = "500 11px monospace";
+  ctx.font = "500 14px monospace";
   files.forEach((file, idx) => {
     if (idx === 2) {
-      ctx.fillStyle = "rgba(76, 141, 255, 0.16)";
-      ctx.fillRect(6, 56 + idx * 24, 115, 20);
+      ctx.fillStyle = "rgba(76, 141, 255, 0.18)";
+      ctx.fillRect(8, 72 + idx * 32, 154, 26);
       ctx.fillStyle = "#93C5FD";
     } else {
       ctx.fillStyle = idx === 0 ? "#9CA8B8" : "#64748B";
     }
-    ctx.fillText(file, 12, 70 + idx * 24);
+    ctx.fillText(file, 16, 90 + idx * 32);
   });
 
   // Code editor area
-  const codeStartX = 148;
-  const codeStartY = 74;
-  const lineHeight = 29;
-  ctx.font = "500 15px monospace";
+  const codeStartX = 196;
+  const codeStartY = 98;
+  const lineHeight = 39;
+  ctx.font = "500 20px monospace";
 
   CODE_LINES.forEach((line, rowIdx) => {
     const y = codeStartY + rowIdx * lineHeight;
 
-    // Active line subtle highlight
     if (rowIdx === activeLine) {
       ctx.fillStyle = "rgba(76, 141, 255, 0.09)";
-      ctx.fillRect(132, y - 18, width - 140, 24);
+      ctx.fillRect(178, y - 24, width - 188, 32);
     }
 
-    // Line number
     ctx.fillStyle = "#475569";
     ctx.fillText(String(rowIdx + 1).padStart(2, " "), codeStartX, y);
 
-    let cursorX = codeStartX + 34 + line.indent * 22;
+    let cursorX = codeStartX + 46 + line.indent * 28;
     line.tokens.forEach((tok) => {
       ctx.fillStyle = tok.color;
       ctx.fillText(tok.text, cursorX, y);
@@ -161,20 +158,20 @@ function drawCodeScreen(
 
     if (rowIdx === activeLine && cursorVisible) {
       ctx.fillStyle = "#4C8DFF";
-      ctx.fillRect(cursorX + 3, y - 14, 2.5, 18);
+      ctx.fillRect(cursorX + 4, y - 19, 3.5, 24);
     }
   });
 
-  // Subtle status bar at bottom
+  // Status bar at bottom
   ctx.fillStyle = "#0F172A";
-  ctx.fillRect(0, height - 28, width, 28);
+  ctx.fillRect(0, height - 36, width, 36);
   ctx.fillStyle = "#4C8DFF";
-  ctx.fillRect(0, height - 28, 88, 28);
-  ctx.font = "600 11px monospace";
+  ctx.fillRect(0, height - 36, 118, 36);
+  ctx.font = "700 14px monospace";
   ctx.fillStyle = "#080B12";
-  ctx.fillText("SPRING AI", 13, height - 10);
+  ctx.fillText("SPRING AI", 18, height - 13);
   ctx.fillStyle = "#9CA8B8";
-  ctx.fillText("Java 21  ·  UTF-8  ·  RAG Ready", 104, height - 10);
+  ctx.fillText("Java 21  ·  UTF-8  ·  RAG Ready", 138, height - 13);
 }
 
 function LaptopModel({ reducedMotion }: { reducedMotion: boolean }) {
@@ -186,8 +183,8 @@ function LaptopModel({ reducedMotion }: { reducedMotion: boolean }) {
 
   useEffect(() => {
     const canvas = document.createElement("canvas");
-    canvas.width = 768;
-    canvas.height = 480;
+    canvas.width = 1024;
+    canvas.height = 640;
     const ctx = canvas.getContext("2d");
     if (ctx) {
       drawCodeScreen(ctx, canvas.width, canvas.height, true, 7);
@@ -234,14 +231,12 @@ function LaptopModel({ reducedMotion }: { reducedMotion: boolean }) {
     }
   });
 
-  // Keycap grid coordinates
   const keyPositions = useMemo(() => {
     const keys: [number, number][] = [];
     const rows = 5;
     const cols = 13;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        // Spacebar row simplification
         if (r === 4 && c >= 4 && c <= 8) continue;
         const x = -0.6 + c * 0.1;
         const z = -0.34 + r * 0.105;
@@ -252,29 +247,29 @@ function LaptopModel({ reducedMotion }: { reducedMotion: boolean }) {
   }, []);
 
   return (
-    <group position={[-0.65, 0.053, 0.12]} rotation={[0, 0.28, 0]}>
+    <group position={[-0.56, 0.048, 0.08]} rotation={[0, 0.22, 0]}>
       {/* Aluminum Unibody Base */}
       <RoundedBox
-        args={[1.66, 0.055, 1.14]}
+        args={[1.66, 0.056, 1.14]}
         radius={0.024}
         smoothness={4}
         castShadow
         receiveShadow
       >
         <meshStandardMaterial
-          color="#1f2937"
-          metalness={0.88}
-          roughness={0.22}
+          color="#242e42"
+          metalness={0.85}
+          roughness={0.26}
         />
       </RoundedBox>
 
-      {/* Subtle Keyboard Well */}
+      {/* Recessed Keyboard Well */}
       <RoundedBox
         args={[1.4, 0.012, 0.58]}
         radius={0.006}
         position={[0, 0.026, -0.14]}
       >
-        <meshStandardMaterial color="#0b101b" roughness={0.6} metalness={0.3} />
+        <meshStandardMaterial color="#0b101b" roughness={0.65} metalness={0.25} />
       </RoundedBox>
 
       {/* Keycaps */}
@@ -287,8 +282,8 @@ function LaptopModel({ reducedMotion }: { reducedMotion: boolean }) {
         >
           <meshStandardMaterial
             color="#111827"
-            roughness={0.4}
-            metalness={0.25}
+            roughness={0.45}
+            metalness={0.2}
           />
         </RoundedBox>
       ))}
@@ -299,7 +294,7 @@ function LaptopModel({ reducedMotion }: { reducedMotion: boolean }) {
         radius={0.003}
         position={[0, 0.035, 0.08]}
       >
-        <meshStandardMaterial color="#111827" roughness={0.4} metalness={0.25} />
+        <meshStandardMaterial color="#111827" roughness={0.45} metalness={0.2} />
       </RoundedBox>
 
       {/* Glass Trackpad */}
@@ -309,47 +304,47 @@ function LaptopModel({ reducedMotion }: { reducedMotion: boolean }) {
         position={[0, 0.028, 0.33]}
       >
         <meshStandardMaterial
-          color="#172033"
-          metalness={0.65}
-          roughness={0.18}
+          color="#1a2438"
+          metalness={0.55}
+          roughness={0.25}
         />
       </RoundedBox>
 
-      {/* Hinge */}
+      {/* Hinge Barrel */}
       <mesh position={[0, 0.032, -0.54]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.02, 0.02, 1.24, 16]} />
+        <cylinderGeometry args={[0.022, 0.022, 1.24, 16]} />
         <meshStandardMaterial
           color="#0f172a"
-          metalness={0.9}
+          metalness={0.88}
           roughness={0.25}
         />
       </mesh>
 
       {/* Hinged Lid + Screen */}
-      <group position={[0, 0.035, -0.54]} rotation={[-0.32, 0, 0]}>
+      <group position={[0, 0.036, -0.54]} rotation={[-0.3, 0, 0]}>
         <group position={[0, 0.53, 0]}>
           {/* Outer Anodized Aluminum Lid */}
           <RoundedBox
-            args={[1.66, 1.06, 0.032]}
+            args={[1.66, 1.06, 0.034]}
             radius={0.016}
             smoothness={4}
             castShadow
           >
             <meshStandardMaterial
-              color="#1f2937"
-              metalness={0.88}
-              roughness={0.22}
+              color="#242e42"
+              metalness={0.85}
+              roughness={0.26}
             />
           </RoundedBox>
 
-          {/* Back Emblem Accent (visible when orbited) */}
-          <mesh position={[0, 0, -0.018]}>
+          {/* Thin Flat Inlay Emblem Strictly on Back Face (never pokes through) */}
+          <mesh position={[0, 0, -0.019]} scale={[1, 1, 0.05]}>
             <octahedronGeometry args={[0.09, 0]} />
             <meshStandardMaterial
               color="#4C8DFF"
               emissive="#4C8DFF"
               emissiveIntensity={0.45}
-              metalness={0.8}
+              metalness={0.85}
               roughness={0.2}
             />
           </mesh>
@@ -358,26 +353,32 @@ function LaptopModel({ reducedMotion }: { reducedMotion: boolean }) {
           <RoundedBox
             args={[1.58, 0.99, 0.008]}
             radius={0.01}
-            position={[0, 0, 0.014]}
+            position={[0, 0, 0.015]}
           >
             <meshStandardMaterial
               color="#05080f"
-              metalness={0.4}
-              roughness={0.15}
+              metalness={0.35}
+              roughness={0.18}
             />
           </RoundedBox>
 
+          {/* Top Bezel Webcam Lens */}
+          <mesh position={[0, 0.47, 0.02]}>
+            <circleGeometry args={[0.01, 16]} />
+            <meshStandardMaterial color="#1e293b" roughness={0.2} />
+          </mesh>
+
           {/* Live Illuminated Code Display */}
-          <mesh position={[0, 0, 0.02]}>
+          <mesh position={[0, 0, 0.021]}>
             <planeGeometry args={[1.48, 0.89]} />
             <meshBasicMaterial ref={screenMatRef} toneMapped={false} />
           </mesh>
 
-          {/* Soft Blue Screen Glow onto Keyboard */}
+          {/* Soft Ambient Screen Glow onto Keyboard */}
           <pointLight
-            position={[0, -0.08, 0.55]}
-            intensity={1.35}
-            distance={2.6}
+            position={[0, 0.05, 0.45]}
+            intensity={0.55}
+            distance={1.8}
             color="#4C8DFF"
           />
         </group>
@@ -400,32 +401,32 @@ interface BookSpec {
 function BookStack() {
   const books: BookSpec[] = [
     {
-      width: 0.94,
-      height: 0.14,
-      depth: 1.24,
-      coverColor: "#131c31",
+      width: 0.9,
+      height: 0.135,
+      depth: 1.18,
+      coverColor: "#141f36",
       accentColor: "#4C8DFF",
       rotY: -0.18,
       offsetX: 0,
       offsetZ: 0,
     },
     {
-      width: 0.88,
-      height: 0.125,
-      depth: 1.16,
-      coverColor: "#1b1f36",
+      width: 0.84,
+      height: 0.12,
+      depth: 1.1,
+      coverColor: "#1e223b",
       accentColor: "#9270FF",
-      rotY: -0.06,
-      offsetX: 0.02,
-      offsetZ: -0.02,
+      rotY: -0.05,
+      offsetX: 0.015,
+      offsetZ: -0.015,
     },
     {
-      width: 0.82,
-      height: 0.11,
-      depth: 1.08,
-      coverColor: "#111927",
+      width: 0.78,
+      height: 0.105,
+      depth: 1.02,
+      coverColor: "#121b2b",
       accentColor: "#4C8DFF",
-      rotY: -0.26,
+      rotY: -0.25,
       offsetX: -0.01,
       offsetZ: 0.01,
     },
@@ -434,7 +435,7 @@ function BookStack() {
   let cumulativeY = 0;
 
   return (
-    <group position={[1.05, 0.025, -0.05]}>
+    <group position={[0.92, 0.02, -0.04]}>
       {books.map((book, idx) => {
         const centerY = cumulativeY + book.height / 2;
         cumulativeY += book.height;
@@ -456,8 +457,8 @@ function BookStack() {
             >
               <meshStandardMaterial
                 color={book.coverColor}
-                roughness={0.5}
-                metalness={0.18}
+                roughness={0.58}
+                metalness={0.14}
               />
             </RoundedBox>
 
@@ -471,8 +472,8 @@ function BookStack() {
             >
               <meshStandardMaterial
                 color={book.coverColor}
-                roughness={0.5}
-                metalness={0.18}
+                roughness={0.58}
+                metalness={0.14}
               />
             </RoundedBox>
 
@@ -485,14 +486,16 @@ function BookStack() {
             >
               <meshStandardMaterial
                 color={book.coverColor}
-                roughness={0.45}
-                metalness={0.22}
+                roughness={0.52}
+                metalness={0.18}
               />
             </RoundedBox>
 
             {/* Metallic Foil Spine Band */}
             <mesh position={[-book.width / 2 - 0.001, 0, 0]}>
-              <boxGeometry args={[0.006, book.height * 0.68, book.depth * 0.14]} />
+              <boxGeometry
+                args={[0.006, book.height * 0.68, book.depth * 0.14]}
+              />
               <meshStandardMaterial
                 color={book.accentColor}
                 emissive={book.accentColor}
@@ -507,7 +510,7 @@ function BookStack() {
               <boxGeometry
                 args={[book.width - 0.05, pageH, book.depth - 0.04]}
               />
-              <meshStandardMaterial color="#d8dee9" roughness={0.88} />
+              <meshStandardMaterial color="#d8dee9" roughness={0.9} />
             </mesh>
 
             {/* Ribbon Bookmark on Top Book */}
@@ -516,12 +519,12 @@ function BookStack() {
                 position={[0.14, -0.01, book.depth / 2 + 0.03]}
                 rotation={[0.25, 0, 0]}
               >
-                <boxGeometry args={[0.035, 0.006, 0.11]} />
+                <boxGeometry args={[0.035, 0.006, 0.1]} />
                 <meshStandardMaterial
                   color="#4C8DFF"
                   emissive="#4C8DFF"
-                  emissiveIntensity={0.3}
-                  roughness={0.35}
+                  emissiveIntensity={0.25}
+                  roughness={0.4}
                 />
               </mesh>
             )}
@@ -540,155 +543,97 @@ function AiHologramAccent({ reducedMotion }: { reducedMotion: boolean }) {
     if (reducedMotion) return;
     const dt = Math.min(delta, 0.05);
     if (prismRef.current) {
-      prismRef.current.rotation.y += dt * 0.55;
-      prismRef.current.rotation.x += dt * 0.22;
+      prismRef.current.rotation.y += dt * 0.45;
+      prismRef.current.rotation.x += dt * 0.18;
     }
     if (ringRef.current) {
-      ringRef.current.rotation.z -= dt * 0.35;
+      ringRef.current.rotation.z -= dt * 0.3;
     }
   });
 
   return (
-    <Float
-      speed={reducedMotion ? 0 : 1.8}
-      rotationIntensity={reducedMotion ? 0 : 0.15}
-      floatIntensity={reducedMotion ? 0 : 0.35}
-    >
-      <group position={[1.05, 0.76, -0.05]}>
-        <mesh ref={prismRef}>
-          <octahedronGeometry args={[0.16, 0]} />
-          <meshPhysicalMaterial
-            color="#dbeafe"
-            transmission={0.88}
-            transparent
-            roughness={0.08}
-            ior={1.52}
-            thickness={0.7}
-            clearcoat={1}
-            attenuationColor="#4C8DFF"
-            attenuationDistance={1.5}
-          />
-        </mesh>
+    <group position={[0.92, 0.72, -0.04]}>
+      <mesh ref={prismRef}>
+        <octahedronGeometry args={[0.15, 0]} />
+        <meshPhysicalMaterial
+          color="#dbeafe"
+          transmission={0.88}
+          transparent
+          roughness={0.08}
+          ior={1.52}
+          thickness={0.7}
+          clearcoat={1}
+          attenuationColor="#4C8DFF"
+          attenuationDistance={1.5}
+        />
+      </mesh>
 
-        <mesh ref={ringRef} rotation={[Math.PI / 2.6, 0.25, 0]}>
-          <torusGeometry args={[0.25, 0.007, 16, 64]} />
-          <meshStandardMaterial
-            color="#9270FF"
-            emissive="#9270FF"
-            emissiveIntensity={0.55}
-            metalness={0.85}
-            roughness={0.2}
-          />
-        </mesh>
-      </group>
-    </Float>
+      <mesh ref={ringRef} rotation={[Math.PI / 2.6, 0.25, 0]}>
+        <torusGeometry args={[0.24, 0.007, 16, 64]} />
+        <meshStandardMaterial
+          color="#9270FF"
+          emissive="#9270FF"
+          emissiveIntensity={0.5}
+          metalness={0.85}
+          roughness={0.2}
+        />
+      </mesh>
+    </group>
   );
 }
 
 function DeveloperWorkstation({ isMobile, reducedMotion }: HeroScene3DProps) {
-  const rootRef = useRef<THREE.Group>(null);
-  const interactiveLightRef = useRef<THREE.PointLight>(null);
-
   const particlePositions = useMemo(() => {
-    const count = isMobile ? 22 : 48;
+    const count = isMobile ? 18 : 40;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const angle = (i / count) * Math.PI * 2 * 2.1;
-      const radius = 2.0 + (i % 4) * 0.25;
+      const radius = 1.9 + (i % 4) * 0.24;
       positions[i * 3] = Math.cos(angle) * radius;
-      positions[i * 3 + 1] = ((i % 7) - 3) * 0.32 + 0.15;
+      positions[i * 3 + 1] = ((i % 7) - 3) * 0.28 + 0.2;
       positions[i * 3 + 2] = Math.sin(angle) * radius * 0.65;
     }
     return positions;
   }, [isMobile]);
 
-  useFrame((state, delta) => {
-    if (reducedMotion) return;
-    const dt = Math.min(delta, 0.05);
-
-    if (rootRef.current && !isMobile) {
-      const targetX = state.pointer.y * 0.09;
-      const targetY = state.pointer.x * 0.18;
-      rootRef.current.rotation.x = THREE.MathUtils.lerp(
-        rootRef.current.rotation.x,
-        targetX,
-        dt * 3
-      );
-      rootRef.current.rotation.y = THREE.MathUtils.lerp(
-        rootRef.current.rotation.y,
-        targetY,
-        dt * 3
-      );
-
-      if (interactiveLightRef.current) {
-        interactiveLightRef.current.position.x = THREE.MathUtils.lerp(
-          interactiveLightRef.current.position.x,
-          state.pointer.x * 3,
-          dt * 4
-        );
-        interactiveLightRef.current.position.y = THREE.MathUtils.lerp(
-          interactiveLightRef.current.position.y,
-          1.4 + state.pointer.y * 1.2,
-          dt * 4
-        );
-      }
-    }
-  });
-
-  const scale = isMobile ? 0.84 : 1;
+  const scale = isMobile ? 0.82 : 0.96;
 
   return (
-    <group ref={rootRef} scale={scale} position={[0, -0.34, 0]}>
-      {!isMobile && (
-        <pointLight
-          ref={interactiveLightRef}
-          position={[0, 1.4, 2.6]}
-          intensity={1.5}
-          distance={7}
-          color="#4C8DFF"
-        />
-      )}
-
-      <Float
-        speed={reducedMotion ? 0 : 1.15}
-        rotationIntensity={reducedMotion ? 0 : 0.06}
-        floatIntensity={reducedMotion ? 0 : 0.18}
+    <group scale={scale} position={[0, -0.22, 0]}>
+      {/* Matte Satin Obsidian Desk Platform (stationary, cursor-locked) */}
+      <RoundedBox
+        args={[3.1, 0.085, 1.9]}
+        radius={0.04}
+        smoothness={4}
+        position={[0, -0.022, 0]}
+        receiveShadow
+        castShadow
       >
-        {/* Minimalist Dark Glass & Slate Desk Platform */}
-        <RoundedBox
-          args={[3.55, 0.09, 2.1]}
-          radius={0.04}
-          smoothness={4}
-          position={[0.1, -0.02, 0]}
-          receiveShadow
-          castShadow
-        >
-          <meshStandardMaterial
-            color="#0d1424"
-            metalness={0.7}
-            roughness={0.28}
-          />
-        </RoundedBox>
+        <meshStandardMaterial
+          color="#0d1424"
+          metalness={0.42}
+          roughness={0.52}
+        />
+      </RoundedBox>
 
-        {/* Subtle Electric Blue Rim Accent Under Desk */}
-        <RoundedBox
-          args={[3.5, 0.012, 2.05]}
-          radius={0.006}
-          position={[0.1, -0.062, 0]}
-        >
-          <meshStandardMaterial
-            color="#4C8DFF"
-            emissive="#4C8DFF"
-            emissiveIntensity={0.25}
-            metalness={0.8}
-            roughness={0.2}
-          />
-        </RoundedBox>
+      {/* Subtle Electric Blue Rim Accent Under Desk */}
+      <RoundedBox
+        args={[3.04, 0.012, 1.84]}
+        radius={0.006}
+        position={[0, -0.062, 0]}
+      >
+        <meshStandardMaterial
+          color="#4C8DFF"
+          emissive="#4C8DFF"
+          emissiveIntensity={0.22}
+          metalness={0.75}
+          roughness={0.28}
+        />
+      </RoundedBox>
 
-        <LaptopModel reducedMotion={reducedMotion} />
-        <BookStack />
-        <AiHologramAccent reducedMotion={reducedMotion} />
-      </Float>
+      <LaptopModel reducedMotion={reducedMotion} />
+      <BookStack />
+      <AiHologramAccent reducedMotion={reducedMotion} />
 
       {/* Subtle Spatial Micro-Particles */}
       <points>
@@ -699,10 +644,10 @@ function DeveloperWorkstation({ isMobile, reducedMotion }: HeroScene3DProps) {
           />
         </bufferGeometry>
         <pointsMaterial
-          size={isMobile ? 0.024 : 0.02}
+          size={isMobile ? 0.022 : 0.018}
           color="#9CA8B8"
           transparent
-          opacity={0.38}
+          opacity={0.32}
           sizeAttenuation
         />
       </points>
@@ -717,7 +662,7 @@ export default function HeroScene3D({
   return (
     <Canvas
       dpr={isMobile ? [1, 1.5] : [1, 2]}
-      camera={{ position: [0.2, 1.35, 4.35], fov: 38 }}
+      camera={{ position: [1.15, 1.48, 4.75], fov: 36 }}
       gl={{
         antialias: true,
         alpha: true,
@@ -725,34 +670,34 @@ export default function HeroScene3D({
       }}
       className="h-full w-full touch-pan-y"
     >
-      <ambientLight intensity={0.45} />
+      <ambientLight intensity={0.5} />
       <directionalLight
         position={[4, 5, 4]}
-        intensity={1.55}
+        intensity={1.5}
         color="#f5f7fa"
       />
-      <pointLight position={[-3.2, 2.4, 2.2]} intensity={2.6} color="#4C8DFF" />
-      <pointLight position={[3.4, 1.8, -1.8]} intensity={2.2} color="#9270FF" />
+      <pointLight position={[-3.2, 2.4, 2.2]} intensity={2.2} color="#4C8DFF" />
+      <pointLight position={[3.2, 1.8, -1.8]} intensity={1.9} color="#9270FF" />
 
       <Environment resolution={256}>
         <group rotation={[-Math.PI / 3, 0, 1]}>
           <Lightformer
             form="circle"
-            intensity={2.8}
+            intensity={2.4}
             color="#4C8DFF"
             scale={4}
             position={[0, 4, -2]}
           />
           <Lightformer
             form="rect"
-            intensity={2.2}
+            intensity={2.0}
             color="#9270FF"
             scale={[6, 2, 1]}
             position={[-4, 1, 2]}
           />
           <Lightformer
             form="ring"
-            intensity={1.8}
+            intensity={1.6}
             color="#F5F7FA"
             scale={5}
             position={[4, 3, 3]}
@@ -766,23 +711,23 @@ export default function HeroScene3D({
       />
 
       <ContactShadows
-        position={[0.1, -0.78, 0]}
-        opacity={0.4}
-        scale={7}
-        blur={2.4}
-        far={4}
+        position={[0, -0.52, 0]}
+        opacity={0.45}
+        scale={6.5}
+        blur={2.2}
+        far={3}
         color="#04060b"
       />
 
       <OrbitControls
-        target={[0.1, -0.08, 0]}
+        target={[0.04, 0.04, 0]}
         enableZoom={false}
         enablePan={false}
         enableDamping
         dampingFactor={0.05}
-        rotateSpeed={0.55}
+        rotateSpeed={0.5}
         minPolarAngle={Math.PI / 5}
-        maxPolarAngle={Math.PI / 2.15}
+        maxPolarAngle={Math.PI / 2.2}
       />
     </Canvas>
   );
