@@ -15,8 +15,9 @@ export default function TiltCard({
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState(
-    "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
+    "perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
   );
+  const [active, setActive] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -29,16 +30,18 @@ export default function TiltCard({
     const rotateY = (x - 0.5) * maxTilt * 2;
     const rotateX = (0.5 - y) * maxTilt * 2;
 
+    if (!active) setActive(true);
     setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
+      `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
         2
-      )}deg) scale3d(1.01, 1.01, 1.01)`
+      )}deg) scale3d(1.012, 1.012, 1.012)`
     );
   };
 
   const handleMouseLeave = () => {
+    setActive(false);
     setTransform(
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
+      "perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)"
     );
   };
 
@@ -49,10 +52,18 @@ export default function TiltCard({
       onMouseLeave={handleMouseLeave}
       style={{
         transform,
-        transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+        transformStyle: "preserve-3d",
+        transition: "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={className}
+      className={`group/tilt relative [transform-style:preserve-3d] ${className}`}
     >
+      {/* Subtle 1px metallic top-bezel glass sheen on 3D tilt */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-6 top-0 z-20 h-px rounded-full bg-gradient-to-r from-transparent via-[#93C5FD]/60 to-transparent transition-opacity duration-300 ${
+          active ? "opacity-100" : "opacity-0"
+        }`}
+      />
       {children}
     </div>
   );

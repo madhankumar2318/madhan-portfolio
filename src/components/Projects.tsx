@@ -80,21 +80,21 @@ export default function Projects() {
                 <TiltCard maxTilt={3}>
                   {/* Animated subtle gradient border wrapper */}
                   <div
-                    className={`group relative rounded-3xl p-[1px] transition-all duration-300 ${
+                    className={`group relative rounded-3xl p-[1px] [transform-style:preserve-3d] transition-all duration-300 ${
                       matchesSelectedTech
                         ? "bg-gradient-to-br from-[#4C8DFF]/70 via-[#9270FF]/50 to-white/10 shadow-[0_0_40px_rgba(76,141,255,0.14)]"
                         : "bg-gradient-to-br from-white/12 via-white/[0.04] to-transparent hover:from-[#4C8DFF]/45 hover:via-[#9270FF]/30 hover:to-white/10"
                     }`}
                   >
-                    <div className="glass-panel overflow-hidden rounded-[23px] p-4 sm:p-8">
-                      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+                    <div className="glass-panel rounded-[23px] p-4 [transform-style:preserve-3d] sm:p-8">
+                      <div className="grid grid-cols-1 items-stretch gap-6 [transform-style:preserve-3d] lg:grid-cols-12 lg:gap-8">
                         {/* Visual Preview Column */}
                         <div
-                          className={`overflow-hidden rounded-xl lg:col-span-5 ${
+                          className={`rounded-xl [transform-style:preserve-3d] lg:col-span-5 ${
                             index % 2 === 1 ? "lg:order-2" : ""
                           }`}
                         >
-                          <div className="h-full transition-transform duration-500 ease-out md:group-hover:scale-[1.02]">
+                          <div className="h-full [transform-style:preserve-3d]">
                             <ProjectPreview type={project.previewType} />
                           </div>
                         </div>

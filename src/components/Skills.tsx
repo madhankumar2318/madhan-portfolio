@@ -66,15 +66,15 @@ export default function Skills() {
               transition={{ duration: 0.45, delay: idx * 0.08 }}
             >
               <TiltCard className="h-full" maxTilt={5}>
-                <div className="glass-panel group/card flex h-full flex-col rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/35 sm:p-6">
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7698FF]/15 bg-[#040917]/80 transition-transform duration-300 group-hover/card:scale-110 group-hover/card:border-[#4C8DFF]/40">
+                <div className="glass-panel group/card flex h-full flex-col rounded-2xl p-5 [transform-style:preserve-3d] transition-colors hover:border-[#4C8DFF]/35 sm:p-6">
+                  <div className="[transform-style:preserve-3d]">
+                    <div className="flex items-center gap-3 [transform-style:preserve-3d]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7698FF]/15 bg-[#040917]/80 transition-all duration-300 ease-out motion-reduce:transition-none md:group-hover/tilt:[transform:translateZ(24px)] md:group-hover/tilt:border-[#4C8DFF]/45 md:group-hover/tilt:shadow-[0_12px_24px_rgba(2,6,18,0.6)]">
                         {CATEGORY_ICONS[group.category] ?? (
                           <Code2 className="h-5 w-5 text-[#4C8DFF]" />
                         )}
                       </div>
-                      <h3 className="text-lg font-semibold text-[#F5F7FA]">
+                      <h3 className="text-lg font-semibold text-[#F5F7FA] transition-transform duration-300 ease-out motion-reduce:transition-none md:group-hover/tilt:[transform:translateZ(14px)]">
                         {group.category}
                       </h3>
                     </div>
@@ -83,11 +83,11 @@ export default function Skills() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex flex-col gap-3">
+                  <div className="mt-5 flex flex-col gap-3 [transform-style:preserve-3d]">
                     {group.items.map((skill) => (
                       <div
                         key={skill}
-                        className="flex items-center gap-3 rounded-xl border border-[#7698FF]/15 bg-[#040917]/75 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/45"
+                        className="flex items-center gap-3 rounded-xl border border-[#7698FF]/15 bg-[#040917]/75 px-4 py-3 transition-all duration-250 ease-out hover:border-[#4C8DFF]/45 motion-reduce:transition-none md:group-hover/tilt:[transform:translateZ(14px)] md:group-hover/tilt:shadow-[0_10px_22px_rgba(2,6,18,0.5)]"
                       >
                         <span
                           className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C8DFF]"
