@@ -70,8 +70,18 @@ export default function Projects() {
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.55, delay: index * 0.08 }}
               >
-                <div className="overflow-hidden rounded-3xl bg-[#050C1F]">
-                  <div className="glass-panel rounded-3xl p-5 sm:p-6 lg:p-7">
+                {/* Moving luminous border beam around the outside of the project box */}
+                <div className="group relative overflow-hidden rounded-3xl bg-white/[0.08] p-[1.5px] transition-all duration-300 hover:shadow-[0_20px_50px_rgba(2,6,18,0.65)]">
+                  <div
+                    aria-hidden="true"
+                    className="animate-border-beam pointer-events-none absolute -inset-[100%] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    style={{
+                      background:
+                        "conic-gradient(from 0deg, transparent 0deg 260deg, rgba(76, 141, 255, 0.78) 310deg, rgba(139, 92, 246, 0.85) 348deg, transparent 360deg)",
+                    }}
+                  />
+                  <div className="relative overflow-hidden rounded-[22.5px] bg-[#050C1F]">
+                    <div className="glass-panel rounded-[22.5px] p-5 sm:p-6 lg:p-7">
                       {/* Upper Two-Column Body: Visual Preview + Project Details */}
                       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
                         {/* Visual Preview (7 columns for sharper inline UI clarity) */}
@@ -202,6 +212,7 @@ export default function Projects() {
                     </div>
                   </div>
                 </div>
+              </div>
               </motion.article>
             );
           })}
