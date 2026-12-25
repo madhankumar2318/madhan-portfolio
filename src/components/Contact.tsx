@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   CheckCircle2,
+  Loader2,
   Mail,
   Phone,
   Send,
@@ -14,36 +15,102 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 import SectionDivider from "./SectionDivider";
 import SectionHeader from "./SectionHeader";
 
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
+    if (isSubmitting) return;
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    setError(null);
+    setSuccessMessage(null);
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setError("Please fill in your name, email address, and message.");
       return;
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email.trim())) {
+    if (!emailPattern.test(trimmedEmail)) {
       setError("Please enter a valid email address.");
       return;
     }
 
-    const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${name.trim()}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
-    );
-    window.location.href = `mailto:${PORTFOLIO_DATA.personal.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    // Silently reject automated bot submissions that check the hidden honeypot
+    if (botcheck) {
+      return;
+    }
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+
+    if (!accessKey) {
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
+      const body = encodeURIComponent(
+        `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
+      );
+      window.location.href = `mailto:${PORTFOLIO_DATA.personal.email}?subject=${subject}&body=${body}`;
+      setSuccessMessage(
+        `Direct email key is not configured yet—opening your email client for ${PORTFOLIO_DATA.personal.email}.`
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          subject: `Portfolio Inquiry from ${trimmedName}`,
+          from_name: "Madhan Kumar S Portfolio",
+        }),
+      });
+
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (!response.ok || !data.success) {
+        setError(
+          data.message ||
+            `Unable to send right now. You can email ${PORTFOLIO_DATA.personal.email} directly.`
+        );
+        return;
+      }
+
+      setName("");
+      setEmail("");
+      setMessage("");
+      setSuccessMessage(
+        "Message sent successfully! Thank you for reaching out—I'll reply soon."
+      );
+    } catch {
+      setError(
+        `Network error while sending. Please try again or email ${PORTFOLIO_DATA.personal.email} directly.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const { linkedin, github, leetcode } = PORTFOLIO_DATA.socials;
@@ -223,6 +290,18 @@ export default function Contact() {
                 internships, or project collaborations.
               </p>
 
+              {/* Honeypot anti-spam trap hidden from real visitors */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -288,23 +367,40 @@ export default function Contact() {
                 </p>
               )}
 
-              {submitted && !error && (
-                <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-300">
-                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    Opening your email client to send the message to{" "}
-                    {PORTFOLIO_DATA.personal.email}.
-                  </span>
+              {successMessage && !error && (
+                <p
+                  role="status"
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-300"
+                >
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{successMessage}</span>
                 </p>
               )}
 
               <div className="mt-6 flex justify-end">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-6 py-2.5 text-sm font-semibold text-[#040917] shadow-[0_8px_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  disabled={isSubmitting}
+                  aria-busy={isSubmitting}
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-6 py-2.5 text-sm font-semibold text-[#040917] shadow-[0_8px_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Send Message</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2
+                        className="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
               </div>
             </form>
