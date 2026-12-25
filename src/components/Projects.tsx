@@ -71,17 +71,17 @@ export default function Projects() {
                 transition={{ duration: 0.55, delay: index * 0.08 }}
               >
                 {/* Moving luminous border beam around the outside of the project box */}
-                <div className="group relative overflow-hidden rounded-3xl bg-white/[0.08] p-[1.5px] transition-all duration-300 hover:shadow-[0_20px_50px_rgba(2,6,18,0.65)]">
+                <div className="group relative overflow-hidden rounded-3xl bg-white/[0.1] p-[2px] shadow-[0_14px_38px_rgba(76,141,255,0.14),0_0_24px_rgba(146,112,255,0.1)] transition-all duration-300 lg:shadow-none lg:hover:shadow-[0_22px_65px_rgba(76,141,255,0.24),0_0_36px_rgba(146,112,255,0.2)]">
                   <div
                     aria-hidden="true"
-                    className="animate-border-beam pointer-events-none absolute -inset-[100%] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    className="animate-border-beam pointer-events-none absolute -inset-[100%] opacity-90 transition-opacity duration-500 lg:opacity-0 lg:group-hover:opacity-100"
                     style={{
                       background:
-                        "conic-gradient(from 0deg, transparent 0deg 260deg, rgba(76, 141, 255, 0.78) 310deg, rgba(139, 92, 246, 0.85) 348deg, transparent 360deg)",
+                        "conic-gradient(from 0deg, transparent 0deg 190deg, rgba(76, 141, 255, 0.92) 245deg, rgba(96, 165, 250, 1) 285deg, rgba(167, 139, 250, 1) 325deg, rgba(146, 112, 255, 0.92) 348deg, transparent 360deg)",
                     }}
                   />
-                  <div className="relative overflow-hidden rounded-[22.5px] bg-[#050C1F]">
-                    <div className="glass-panel rounded-[22.5px] p-5 sm:p-6 lg:p-7">
+                  <div className="relative overflow-hidden rounded-[22px] bg-[#050C1F]">
+                    <div className="glass-panel rounded-[22px] p-5 sm:p-6 lg:p-7">
                       {/* Upper Two-Column Body: Visual Preview + Project Details */}
                       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
                         {/* Visual Preview (7 columns for sharper inline UI clarity) */}
