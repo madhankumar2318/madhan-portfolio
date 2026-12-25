@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { BrandMark } from "./BrandIcons";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
@@ -77,12 +78,15 @@ export default function Navbar() {
             : "border border-[#7698FF]/12 bg-[#040917]/50 backdrop-blur-md"
         }`}
       >
-        {/* Brand Title */}
+        {/* Brand Monogram */}
         <a
           href="#home"
-          className="rounded-lg py-1 text-sm font-semibold tracking-tight whitespace-nowrap text-[#F5F7FA] transition-colors hover:text-[#4C8DFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+          className="group flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
         >
-          Madhan Kumar S
+          <BrandMark className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
+          <span className="hidden text-sm font-semibold tracking-tight text-[#F5F7FA] sm:inline">
+            Madhan Kumar S
+          </span>
         </a>
 
         {/* Desktop Links */}
