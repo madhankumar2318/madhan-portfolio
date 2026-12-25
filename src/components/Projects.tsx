@@ -60,7 +60,6 @@ export default function Projects() {
 
         <div className="mt-12 space-y-10">
           {PORTFOLIO_DATA.projects.map((project, index) => {
-            const isProjectHighlighted = selectedTag?.projectId === project.id;
             const isReversed = index % 2 === 1;
 
             return (
@@ -71,29 +70,8 @@ export default function Projects() {
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.55, delay: index * 0.08 }}
               >
-                {/* Animated Border Beam Wrapper (card stays completely stationary) */}
-                <div
-                  className={`group relative overflow-hidden rounded-3xl p-[1.5px] transition-all duration-300 ${
-                    isProjectHighlighted
-                      ? "bg-gradient-to-br from-[#4C8DFF]/70 via-[#9270FF]/50 to-white/10 shadow-[0_0_40px_rgba(76,141,255,0.14)]"
-                      : "bg-white/[0.08] hover:shadow-[0_20px_50px_rgba(2,6,18,0.6)]"
-                  }`}
-                >
-                  {/* Luminous electric-blue & violet beam tracing the border on hover */}
-                  <div
-                    aria-hidden="true"
-                    className={`animate-border-beam pointer-events-none absolute -inset-[100%] transition-opacity duration-500 ${
-                      isProjectHighlighted
-                        ? "opacity-75"
-                        : "opacity-0 group-hover:opacity-100"
-                    }`}
-                    style={{
-                      background:
-                        "conic-gradient(from 0deg, transparent 0deg 280deg, rgba(76, 141, 255, 0.7) 320deg, rgba(139, 92, 246, 0.75) 350deg, transparent 360deg)",
-                    }}
-                  />
-                  <div className="relative overflow-hidden rounded-[22.5px] bg-[#050C1F]">
-                    <div className="glass-panel rounded-[22.5px] p-5 sm:p-6 lg:p-7">
+                <div className="overflow-hidden rounded-3xl bg-[#050C1F]">
+                  <div className="glass-panel rounded-3xl p-5 sm:p-6 lg:p-7">
                       {/* Upper Two-Column Body: Visual Preview + Project Details */}
                       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
                         {/* Visual Preview (7 columns for sharper inline UI clarity) */}
@@ -220,7 +198,6 @@ export default function Projects() {
                               />
                             </a>
                           )}
-                        </div>
                       </div>
                     </div>
                   </div>
