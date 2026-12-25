@@ -65,6 +65,15 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-workspace.webp"
+          type="image/webp"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-screen bg-[#040917] text-[#F5F7FA] antialiased selection:bg-[#4C8DFF]/30 selection:text-[#F5F7FA]">
         {children}
       </body>

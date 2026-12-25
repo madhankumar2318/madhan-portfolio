@@ -1,56 +1,76 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
 import { ArrowUpRight, Download } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export default function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [isReady, setIsReady] = useState(false);
+  const desktopImgRef = useRef<HTMLImageElement | null>(null);
+  const mobileImgRef = useRef<HTMLImageElement | null>(null);
+  const revealedRef = useRef(false);
+
+  const revealTogether = useCallback((img?: HTMLImageElement | null) => {
+    if (revealedRef.current) return;
+    revealedRef.current = true;
+
+    const finish = () => setIsReady(true);
+    if (img && typeof img.decode === "function") {
+      img.decode().catch(() => {}).finally(finish);
+    } else {
+      finish();
+    }
+  }, []);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced || !containerRef.current) return;
+    // Respect reduced motion immediately
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const raf = requestAnimationFrame(() => revealTogether());
+      return () => cancelAnimationFrame(raf);
+    }
 
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-stagger", {
-        y: 22,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.09,
-        ease: "power3.out",
-        clearProps: "transform",
-      });
-      gsap.from(".hero-underline", {
-        scaleX: 0,
-        transformOrigin: "left center",
-        duration: 0.85,
-        delay: 0.45,
-        ease: "power3.out",
-      });
-    }, containerRef);
+    // If image was already loaded from cache before hydration
+    const raf = requestAnimationFrame(() => {
+      const desktopLoaded = desktopImgRef.current?.complete && desktopImgRef.current.naturalWidth > 0;
+      const mobileLoaded = mobileImgRef.current?.complete && mobileImgRef.current.naturalWidth > 0;
+      if (desktopLoaded) {
+        revealTogether(desktopImgRef.current);
+      } else if (mobileLoaded) {
+        revealTogether(mobileImgRef.current);
+      }
+    });
 
-    return () => ctx.revert();
-  }, []);
+    // Safety fallback so slow networks never stall hero text
+    const fallbackTimer = setTimeout(() => revealTogether(), 2200);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(fallbackTimer);
+    };
+  }, [revealTogether]);
 
   return (
     <section
       id="home"
-      ref={containerRef}
       className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#040917] pt-16 pb-12 lg:flex-row lg:items-center lg:py-0"
     >
-      {/* Desktop Full-Bleed UHD Studio Workspace Background */}
-      <div className="pointer-events-none absolute inset-0 hidden bg-[#040917] lg:block">
+      {/* Desktop Full-Bleed 6K UHD Studio Workspace Background */}
+      <div
+        className={`pointer-events-none absolute inset-0 hidden bg-[#040917] transition-opacity duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 lg:block ${
+          isReady ? "opacity-100" : "opacity-0"
+        }`}
+      >
         <Image
+          ref={desktopImgRef}
           src="/images/hero-workspace.webp"
           alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
           fill
           priority
           unoptimized
+          decoding="async"
           sizes="100vw"
+          onLoad={(e) => revealTogether(e.currentTarget)}
           className="object-cover object-right"
         />
         <div
@@ -63,20 +83,26 @@ export default function Hero() {
         />
       </div>
 
-      {/* Mobile & Tablet Seamless Top Studio Showcase (crops out empty left wall, melts into #040917) */}
-      <div className="relative h-[245px] w-full overflow-hidden min-[375px]:h-[270px] sm:h-[340px] lg:hidden">
+      {/* Mobile & Tablet Seamless Top Studio Showcase */}
+      <div
+        className={`relative h-[245px] w-full overflow-hidden transition-opacity duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 min-[375px]:h-[270px] sm:h-[340px] lg:hidden ${
+          isReady ? "opacity-100" : "opacity-0"
+        }`}
+      >
         <div className="absolute inset-y-0 right-0 w-[172%] max-w-none sm:w-[134%]">
           <Image
+            ref={mobileImgRef}
             src="/images/hero-workspace.webp"
             alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
             fill
             priority
             unoptimized
+            decoding="async"
             sizes="175vw"
+            onLoad={(e) => revealTogether(e.currentTarget)}
             className="object-cover object-[center_52%]"
           />
         </div>
-        {/* Smooth atmospheric edge melts into #040917 */}
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#040917]/80 to-transparent"
           aria-hidden="true"
@@ -91,14 +117,19 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative z-10 mt-2 mx-auto w-full max-w-6xl px-4 sm:mt-3 sm:px-6 lg:mt-0">
+      {/* Synchronized Hero Typography & CTAs (appears together with the picture) */}
+      <div
+        className={`relative z-10 mt-2 mx-auto w-full max-w-6xl px-4 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 sm:mt-3 sm:px-6 lg:mt-0 ${
+          isReady ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+        }`}
+      >
         <div className="max-w-[490px]">
-          <div className="hero-stagger mb-4 inline-flex items-center gap-2 rounded-full border border-[#7698FF]/20 bg-[#050C1F]/85 px-3 py-1.5 text-[11px] font-medium tracking-wide text-[#CBD5E1] backdrop-blur-md sm:mb-5 sm:px-3.5 sm:text-xs">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#7698FF]/20 bg-[#050C1F]/85 px-3 py-1.5 text-[11px] font-medium tracking-wide text-[#CBD5E1] backdrop-blur-md sm:mb-5 sm:px-3.5 sm:text-xs">
             <span className="h-2 w-2 rounded-full bg-[#4C8DFF] shadow-[0_0_10px_#4C8DFF]" />
             Available for Software Engineering &amp; AI Roles
           </div>
 
-          <div className="hero-stagger relative inline-block">
+          <div className="relative inline-block">
             <h1 className="text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
               {PORTFOLIO_DATA.personal.name}
             </h1>
@@ -106,7 +137,9 @@ export default function Hero() {
               viewBox="0 0 260 16"
               fill="none"
               aria-hidden="true"
-              className="hero-underline pointer-events-none ml-auto mt-0.5 h-3 w-40 sm:w-60"
+              className={`pointer-events-none ml-auto mt-0.5 h-3 w-40 origin-left transition-transform duration-700 delay-150 ease-out motion-reduce:transition-none motion-reduce:scale-x-100 sm:w-60 ${
+                isReady ? "scale-x-100" : "scale-x-0"
+              }`}
             >
               <path
                 d="M4 11.5C74 4.5 178 3.2 256 7.5"
@@ -131,7 +164,7 @@ export default function Hero() {
             </svg>
           </div>
 
-          <div className="hero-stagger mt-2.5 space-y-1.5 sm:mt-3 sm:space-y-2">
+          <div className="mt-2.5 space-y-1.5 sm:mt-3 sm:space-y-2">
             <p className="bg-gradient-to-r from-[#60A5FA] via-[#89AFFF] to-[#9270FF] bg-clip-text text-lg font-semibold tracking-tight text-transparent sm:text-2xl">
               {PORTFOLIO_DATA.personal.primaryRole}
             </p>
@@ -140,12 +173,12 @@ export default function Hero() {
             </p>
           </div>
 
-          <p className="hero-stagger mt-4 max-w-[440px] text-sm leading-relaxed text-[#CBD5E1]/90 sm:mt-5 sm:text-lg">
+          <p className="mt-4 max-w-[440px] text-sm leading-relaxed text-[#CBD5E1]/90 sm:mt-5 sm:text-lg">
             &ldquo;{PORTFOLIO_DATA.personal.tagline}&rdquo;
           </p>
 
           {/* Primary CTAs */}
-          <div className="hero-stagger mt-6 flex flex-col gap-3 min-[430px]:flex-row min-[430px]:flex-wrap min-[430px]:items-center sm:mt-8 sm:gap-3.5">
+          <div className="mt-6 flex flex-col gap-3 min-[430px]:flex-row min-[430px]:flex-wrap min-[430px]:items-center sm:mt-8 sm:gap-3.5">
             <a
               href="#projects"
               className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#040917] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white min-[430px]:w-auto sm:min-h-[48px] sm:px-6"
