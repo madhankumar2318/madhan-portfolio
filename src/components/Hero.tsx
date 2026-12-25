@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import HeroCanvas from "./HeroCanvas";
 
@@ -116,16 +116,6 @@ export default function Hero() {
           <HeroCanvas />
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <a
-        href="#about"
-        aria-label="Scroll to About section"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-[11px] font-medium tracking-widest text-[#9CA8B8]/80 uppercase transition-colors hover:text-[#F5F7FA] sm:flex"
-      >
-        <span>Scroll</span>
-        <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#4C8DFF]" />
-      </a>
     </section>
   );
 }

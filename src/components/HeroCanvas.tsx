@@ -108,11 +108,6 @@ export default function HeroCanvas() {
       <WebGLErrorBoundary fallback={<HeroFallbackVisual />}>
         <HeroScene3D isMobile={isMobile} reducedMotion={reducedMotion} />
       </WebGLErrorBoundary>
-
-      <div className="pointer-events-none absolute bottom-2 right-4 hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#101827]/70 px-3 py-1 text-[11px] font-medium tracking-wide text-[#9CA8B8] backdrop-blur-md sm:flex">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#4C8DFF]" />
-        Interactive 3D · Drag to orbit
-      </div>
     </div>
   );
 }

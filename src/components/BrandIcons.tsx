@@ -36,3 +36,22 @@ export function LinkedinIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function LeetcodeIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M12.5 3.5 6.8 9.2a4.2 4.2 0 0 0 0 5.9l4.2 4.2a4.2 4.2 0 0 0 5.9 0l1.9-1.9" />
+      <path d="M15.2 6.2 12 9.4" />
+      <path d="M11 13h8.5" />
+    </svg>
+  );
+}

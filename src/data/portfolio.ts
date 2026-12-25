@@ -76,6 +76,11 @@ export const PORTFOLIO_DATA = {
       url: "https://github.com/madhankumar2318",
       placeholderNote: "GitHub profile URL",
     } satisfies SocialLinkConfig,
+    leetcode: {
+      label: "LeetCode",
+      url: "https://leetcode.com/u/madhanSK/",
+      placeholderNote: "LeetCode profile URL",
+    } satisfies SocialLinkConfig,
   },
   navigation: [
     { label: "Home", href: "#home", id: "home" },

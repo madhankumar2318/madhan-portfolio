@@ -29,25 +29,6 @@ export default function About() {
             <p className="mt-6 text-base leading-relaxed text-[#9CA8B8] sm:text-lg">
               {PORTFOLIO_DATA.personal.aboutIntro}
             </p>
-
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              <div className="glass-panel rounded-2xl p-4">
-                <p className="font-mono text-[11px] tracking-wider text-[#9CA8B8] uppercase">
-                  Focus
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-[#F5F7FA]">
-                  Full-Stack &amp; AI
-                </p>
-              </div>
-              <div className="glass-panel rounded-2xl p-4">
-                <p className="font-mono text-[11px] tracking-wider text-[#9CA8B8] uppercase">
-                  Core Stack
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-[#F5F7FA]">
-                  Java · Spring Boot · Next.js
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Right Education Column */}

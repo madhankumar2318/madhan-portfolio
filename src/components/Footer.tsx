@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { ArrowUp, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { GithubIcon, LeetcodeIcon, LinkedinIcon } from "./BrandIcons";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 const emptySubscribe = () => () => {};
@@ -13,7 +13,7 @@ export default function Footer() {
     () => new Date().getFullYear(),
     () => 2026
   );
-  const { linkedin, github } = PORTFOLIO_DATA.socials;
+  const { linkedin, github, leetcode } = PORTFOLIO_DATA.socials;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -61,6 +61,18 @@ export default function Footer() {
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#9270FF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
             >
               <GithubIcon className="h-4 w-4" />
+            </a>
+          )}
+
+          {leetcode.url && (
+            <a
+              href={leetcode.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LeetCode Profile"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-all hover:-translate-y-0.5 hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+            >
+              <LeetcodeIcon className="h-4 w-4" />
             </a>
           )}
 
