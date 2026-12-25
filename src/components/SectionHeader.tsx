@@ -3,6 +3,7 @@ interface SectionHeaderProps {
   title: string;
   description?: string;
   accent?: "blue" | "violet";
+  centered?: boolean;
 }
 
 export default function SectionHeader({
@@ -10,11 +11,12 @@ export default function SectionHeader({
   title,
   description,
   accent = "blue",
+  centered = false,
 }: SectionHeaderProps) {
   const isBlue = accent === "blue";
 
   return (
-    <div>
+    <div className={centered ? "text-center" : undefined}>
       <div className="inline-flex items-center gap-2 rounded-full border border-[#7698FF]/20 bg-[#050C1F]/80 px-3.5 py-1 font-mono text-[11px] font-medium tracking-widest text-[#CBD5E1] uppercase backdrop-blur-md">
         <span
           className={`h-1.5 w-1.5 rounded-full ${
@@ -33,6 +35,8 @@ export default function SectionHeader({
 
       <div
         className={`mt-3 h-[2px] w-14 rounded-full bg-gradient-to-r ${
+          centered ? "mx-auto " : ""
+        }${
           isBlue
             ? "from-[#4C8DFF] via-[#8B5CF6]/75 to-transparent"
             : "from-[#8B5CF6] via-[#4C8DFF]/75 to-transparent"

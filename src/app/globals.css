@@ -81,7 +81,7 @@ body {
 }
 
 .glass-nav {
-  background: rgba(4, 9, 23, 0.9);
+  background: rgba(4, 9, 23, 0.96);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(118, 152, 255, 0.16);

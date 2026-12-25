@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
+  Check,
   CheckCircle2,
+  Copy,
   Loader2,
   Mail,
   Phone,
   Send,
-  User,
 } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import SectionDivider from "./SectionDivider";
@@ -24,6 +25,25 @@ export default function Contact() {
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopy = async (field: "email" | "phone", value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedField(null), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted context
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -137,74 +157,84 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="max-w-2xl"
+          className="mx-auto max-w-2xl text-center"
         >
           <SectionHeader
             eyebrow="Get In Touch"
             title="Have an idea? Let's build something meaningful."
             accent="violet"
+            centered
           />
-        </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Contact Cards (stretched smoothly on desktop to balance the form card) */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:flex lg:h-full lg:flex-col">
-            <div className="glass-panel flex items-center gap-4 rounded-2xl p-5 sm:col-span-2 lg:col-span-1 lg:flex-1">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
-                <User className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-mono text-[11px] text-[#9CA8B8] uppercase">
-                  Name
-                </p>
-                <p className="mt-0.5 text-sm font-semibold text-[#F5F7FA]">
-                  {PORTFOLIO_DATA.personal.displayName}
-                </p>
-              </div>
+          {/* Compact Inline Direct Contact Pills with 1-Click Copy */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="glass-panel inline-flex items-center overflow-hidden rounded-full transition-colors hover:border-[#4C8DFF]/40">
+              <a
+                href={`mailto:${PORTFOLIO_DATA.personal.email}`}
+                className="inline-flex min-h-[40px] items-center gap-2 py-2 pl-4 pr-2.5 text-xs font-medium text-[#F5F7FA] transition-colors hover:text-[#4C8DFF] sm:text-sm"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-[#4C8DFF]" aria-hidden="true" />
+                <span>{PORTFOLIO_DATA.personal.email}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy("email", PORTFOLIO_DATA.personal.email)}
+                aria-label="Copy email address"
+                title="Copy email"
+                className="mr-1.5 inline-flex h-7 items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 font-mono text-[10px] text-[#9CA8B8] transition-colors hover:border-[#4C8DFF]/50 hover:text-[#F5F7FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+              >
+                {copiedField === "email" ? (
+                  <>
+                    <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                    <span className="text-emerald-300">Copied</span>
+                  </>
+                ) : (
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                )}
+              </button>
             </div>
 
-            <a
-              href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-              className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40 lg:flex-1"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
-                <Mail className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="font-mono text-[11px] text-[#9CA8B8] uppercase">
-                  Email
-                </p>
-                <p className="mt-0.5 truncate text-sm font-semibold text-[#F5F7FA] group-hover:text-[#4C8DFF]">
-                  {PORTFOLIO_DATA.personal.email}
-                </p>
-              </div>
-            </a>
-
-            <a
-              href={PORTFOLIO_DATA.personal.phoneHref}
-              className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40 lg:flex-1"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#040917]/80">
-                <Phone className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-mono text-[11px] text-[#9CA8B8] uppercase">
-                  Phone
-                </p>
-                <p className="mt-0.5 text-sm font-semibold text-[#F5F7FA] group-hover:text-[#4C8DFF]">
-                  {PORTFOLIO_DATA.personal.phone}
-                </p>
-              </div>
-            </a>
+            <div className="glass-panel inline-flex items-center overflow-hidden rounded-full transition-colors hover:border-[#9270FF]/40">
+              <a
+                href={PORTFOLIO_DATA.personal.phoneHref}
+                className="inline-flex min-h-[40px] items-center gap-2 py-2 pl-4 pr-2.5 text-xs font-medium text-[#F5F7FA] transition-colors hover:text-[#9270FF] sm:text-sm"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-[#9270FF]" aria-hidden="true" />
+                <span>{PORTFOLIO_DATA.personal.phone}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy("phone", PORTFOLIO_DATA.personal.phone)}
+                aria-label="Copy phone number"
+                title="Copy phone number"
+                className="mr-1.5 inline-flex h-7 items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 font-mono text-[10px] text-[#9CA8B8] transition-colors hover:border-[#9270FF]/50 hover:text-[#F5F7FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+              >
+                {copiedField === "phone" ? (
+                  <>
+                    <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                    <span className="text-emerald-300">Copied</span>
+                  </>
+                ) : (
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
+        </motion.div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="glass-panel rounded-3xl p-6 sm:p-8"
-            >
+        {/* Centered Single Contact Form Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: 0.08 }}
+          className="mx-auto mt-8 max-w-2xl"
+        >
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="glass-panel rounded-3xl p-6 sm:p-8"
+          >
               <h3 className="text-lg font-semibold text-[#F5F7FA]">
                 Send a Message
               </h3>
@@ -239,7 +269,7 @@ export default function Contact() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Recruiter / Hiring Manager"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/65 focus:border-[#4C8DFF] focus:outline-none"
                     required
                   />
                 </div>
@@ -257,7 +287,7 @@ export default function Contact() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/65 focus:border-[#4C8DFF] focus:outline-none"
                     required
                   />
                 </div>
@@ -276,7 +306,7 @@ export default function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share details about the role or project..."
-                  className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                  className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-[#040917]/85 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/65 focus:border-[#4C8DFF] focus:outline-none"
                   required
                 />
               </div>
@@ -327,8 +357,7 @@ export default function Contact() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
