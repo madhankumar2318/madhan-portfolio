@@ -102,6 +102,42 @@ body {
   background-size: 64px 64px;
 }
 
+@keyframes border-beam-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scan-sweep {
+  0%,
+  100% {
+    transform: translateY(0%);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 0.85;
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam-spin 8s linear infinite;
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-border-beam,
+  .animate-scan-sweep {
+    animation: none;
+  }
+}
+
 /* Feathered architectural dot-grid stage for spotlight sections */
 .bg-grid-stage {
   background-image: radial-gradient(

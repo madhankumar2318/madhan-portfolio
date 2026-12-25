@@ -76,15 +76,29 @@ export default function Projects() {
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.55, delay: index * 0.08 }}
               >
-                {/* Animated subtle gradient border wrapper */}
+                {/* Animated Border Beam Wrapper (card stays completely stationary) */}
                 <div
-                  className={`group relative rounded-3xl p-[1px] transition-all duration-300 ${
+                  className={`group relative overflow-hidden rounded-3xl p-[1.5px] transition-all duration-300 ${
                     matchesSelectedTech
                       ? "bg-gradient-to-br from-[#4C8DFF]/70 via-[#9270FF]/50 to-white/10 shadow-[0_0_40px_rgba(76,141,255,0.14)]"
-                      : "bg-gradient-to-br from-white/12 via-white/[0.04] to-transparent hover:from-[#4C8DFF]/45 hover:via-[#9270FF]/30 hover:to-white/10"
+                      : "bg-white/[0.08] hover:shadow-[0_20px_50px_rgba(2,6,18,0.6)]"
                   }`}
                 >
-                  <div className="glass-panel overflow-hidden rounded-[23px] p-4 sm:p-8">
+                  {/* Luminous electric-blue & violet beam tracing the border on hover */}
+                  <div
+                    aria-hidden="true"
+                    className={`animate-border-beam pointer-events-none absolute -inset-[100%] transition-opacity duration-500 ${
+                      matchesSelectedTech
+                        ? "opacity-75"
+                        : "opacity-0 group-hover:opacity-100"
+                    }`}
+                    style={{
+                      background:
+                        "conic-gradient(from 0deg, transparent 0deg 280deg, rgba(76, 141, 255, 0.7) 320deg, rgba(139, 92, 246, 0.75) 350deg, transparent 360deg)",
+                    }}
+                  />
+                  <div className="relative overflow-hidden rounded-[22.5px] bg-[#050C1F]">
+                    <div className="glass-panel rounded-[22.5px] p-4 sm:p-8">
                     <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
                       {/* Visual Preview Column */}
                       <div
@@ -216,6 +230,7 @@ export default function Projects() {
                         </div>
                       </div>
                     </div>
+                  </div>
                   </div>
                 </motion.article>
             );

@@ -5,7 +5,6 @@ import { Award, ExternalLink } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import SectionDivider from "./SectionDivider";
 import SectionHeader from "./SectionHeader";
-import TiltCard from "./TiltCard";
 
 export default function Certifications() {
   return (
@@ -46,49 +45,43 @@ export default function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: index * 0.07 }}
+              className="glass-panel group flex flex-col justify-between rounded-2xl p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#9270FF]/50 hover:shadow-[0_18px_40px_rgba(2,6,18,0.65)]"
             >
-              <TiltCard className="h-full" maxTilt={5}>
-                <div className="glass-panel flex h-full flex-col justify-between rounded-2xl p-5 [transform-style:preserve-3d] transition-colors hover:border-[#9270FF]/35">
-                  <div className="[transform-style:preserve-3d]">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7698FF]/15 bg-[#040917]/80 transition-all duration-300 ease-out motion-reduce:transition-none md:group-hover/tilt:[transform:translateZ(24px)] md:group-hover/tilt:border-[#9270FF]/45 md:group-hover/tilt:shadow-[0_12px_24px_rgba(2,6,18,0.6)]">
-                      <Award
-                        className="h-5 w-5 text-[#9270FF]"
-                        aria-hidden="true"
-                      />
-                    </div>
-
-                    {cert.imageUrl && (
-                      <div className="mt-4 overflow-hidden rounded-xl border border-white/10">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={cert.imageUrl}
-                          alt={`${cert.title} certificate`}
-                          className="h-32 w-full object-cover"
-                        />
-                      </div>
-                    )}
-
-                    <h3 className="mt-4 text-base font-semibold leading-snug text-[#F5F7FA] transition-transform duration-300 ease-out motion-reduce:transition-none md:group-hover/tilt:[transform:translateZ(14px)]">
-                      {cert.title}
-                    </h3>
-                    <p className="mt-1.5 font-mono text-xs text-[#4C8DFF] transition-transform duration-300 ease-out motion-reduce:transition-none md:group-hover/tilt:[transform:translateZ(10px)]">
-                      {cert.issuer}
-                    </p>
-                  </div>
-
-                  {cert.verificationUrl && (
-                    <a
-                      href={cert.verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#9CA8B8] transition-colors hover:text-[#F5F7FA]"
-                    >
-                      <span>Verify Credential</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  )}
+              <div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7698FF]/15 bg-[#040917]/80 transition-colors duration-300 group-hover:border-[#9270FF]/45">
+                  <Award className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />
                 </div>
-              </TiltCard>
+
+                {cert.imageUrl && (
+                  <div className="mt-4 overflow-hidden rounded-xl border border-white/10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cert.imageUrl}
+                      alt={`${cert.title} certificate`}
+                      className="h-32 w-full object-cover"
+                    />
+                  </div>
+                )}
+
+                <h3 className="mt-4 text-base font-semibold leading-snug text-[#F5F7FA]">
+                  {cert.title}
+                </h3>
+                <p className="mt-1.5 font-mono text-xs text-[#4C8DFF]">
+                  {cert.issuer}
+                </p>
+              </div>
+
+              {cert.verificationUrl && (
+                <a
+                  href={cert.verificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#9CA8B8] transition-colors hover:text-[#F5F7FA]"
+                >
+                  <span>Verify Credential</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              )}
             </motion.div>
           ))}
         </div>
