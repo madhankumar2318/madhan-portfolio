@@ -8,13 +8,18 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-24 py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#040917] py-20 sm:py-28"
     >
+      {/* Calm electric-blue right-side studio wash */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4C8DFF]/22 to-transparent"
+        className="pointer-events-none absolute inset-0"
         aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(52% 65% at 85% 48%, rgba(76, 141, 255, 0.085) 0%, rgba(41, 55, 221, 0.03) 45%, transparent 78%)",
+        }}
       />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

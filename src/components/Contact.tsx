@@ -49,13 +49,18 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#060E24]/75 to-[#040917] py-20 sm:py-28"
     >
+      {/* Gentle closing blue/violet horizon glow */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/22 to-transparent"
+        className="pointer-events-none absolute inset-0"
         aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(58% 60% at 25% 65%, rgba(76, 141, 255, 0.08) 0%, transparent 72%), radial-gradient(52% 58% at 78% 55%, rgba(139, 92, 246, 0.085) 0%, transparent 74%)",
+        }}
       />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

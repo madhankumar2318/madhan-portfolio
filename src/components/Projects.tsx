@@ -18,13 +18,18 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-24 py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#070D28]/85 to-[#040917] py-20 sm:py-28"
     >
+      {/* Royal-violet & electric-blue centerpiece stage glow */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/22 to-transparent"
+        className="pointer-events-none absolute inset-0"
         aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(52% 38% at 78% 22%, rgba(124, 58, 237, 0.1) 0%, transparent 72%), radial-gradient(48% 38% at 20% 56%, rgba(76, 141, 255, 0.085) 0%, transparent 72%), radial-gradient(50% 35% at 75% 84%, rgba(139, 92, 246, 0.08) 0%, transparent 74%)",
+        }}
       />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

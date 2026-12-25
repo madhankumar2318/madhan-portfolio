@@ -22,13 +22,18 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative scroll-mt-24 py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#040917] via-[#07122D]/80 to-[#040917] py-20 sm:py-28"
     >
+      {/* Warm-lamp amber + electric-blue radial studio lighting */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/22 to-transparent"
+        className="pointer-events-none absolute inset-0"
         aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(45% 55% at 18% 35%, rgba(245, 158, 11, 0.05) 0%, transparent 72%), radial-gradient(50% 60% at 82% 62%, rgba(76, 141, 255, 0.09) 0%, transparent 74%)",
+        }}
       />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

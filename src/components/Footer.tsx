@@ -20,12 +20,16 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#040917]/90 py-10">
+    <footer className="relative overflow-hidden bg-[#040917] py-10">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4C8DFF]/22 to-transparent"
+        className="pointer-events-none absolute inset-0"
         aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(60% 100% at 50% 0%, rgba(76, 141, 255, 0.06) 0%, rgba(139, 92, 246, 0.03) 45%, transparent 78%)",
+        }}
       />
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
         <div>
           <p className="text-base font-semibold text-[#F5F7FA]">
             {PORTFOLIO_DATA.personal.displayName}
@@ -92,7 +96,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-8 max-w-6xl border-t border-white/[0.05] px-4 pt-6 text-xs text-[#9CA8B8]/80 sm:px-6">
+      <div className="relative z-10 mx-auto mt-8 max-w-6xl border-t border-white/[0.05] px-4 pt-6 text-xs text-[#9CA8B8]/80 sm:px-6">
         <p>© {currentYear} Madhan Kumar S. All rights reserved.</p>
       </div>
     </footer>

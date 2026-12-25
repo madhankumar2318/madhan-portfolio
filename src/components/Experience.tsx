@@ -16,13 +16,18 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative scroll-mt-24 py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#040917] py-20 sm:py-28"
     >
+      {/* Focused blue-to-violet glow behind the timeline */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4C8DFF]/22 to-transparent"
+        className="pointer-events-none absolute inset-0"
         aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(48% 60% at 22% 55%, rgba(76, 141, 255, 0.075) 0%, rgba(139, 92, 246, 0.055) 45%, transparent 76%)",
+        }}
       />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
