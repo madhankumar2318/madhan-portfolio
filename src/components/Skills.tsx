@@ -74,14 +74,15 @@ export default function Skills() {
                   <div className="mt-5 flex flex-col gap-3">
                     {group.items.map((skill) => (
                       <div
-                        key={skill.name}
-                        className="flex flex-col rounded-xl border border-white/10 bg-[#080B12]/65 px-4 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/45"
+                        key={skill}
+                        className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#080B12]/65 px-4 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/45"
                       >
+                        <span
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C8DFF]"
+                          aria-hidden="true"
+                        />
                         <span className="text-sm font-semibold text-[#F5F7FA]">
-                          {skill.name}
-                        </span>
-                        <span className="mt-0.5 text-xs text-[#9CA8B8]">
-                          {skill.detail}
+                          {skill}
                         </span>
                       </div>
                     ))}

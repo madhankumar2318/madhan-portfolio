@@ -15,10 +15,7 @@ export interface EducationItem {
 export interface SkillCategory {
   category: string;
   description: string;
-  items: {
-    name: string;
-    detail: string;
-  }[];
+  items: string[];
 }
 
 export interface ExperienceItem {
@@ -111,33 +108,22 @@ export const PORTFOLIO_DATA = {
     {
       category: "Programming Languages",
       description: "Core languages for backend logic, data modeling, and relational queries.",
-      items: [
-        { name: "Java", detail: "Object-oriented systems & API development" },
-        { name: "SQL", detail: "Relational schema design & querying" },
-      ],
+      items: ["Java", "SQL"],
     },
     {
       category: "Frameworks",
       description: "Production backend architecture and RESTful service engineering.",
-      items: [
-        { name: "Spring Boot", detail: "REST APIs, security & data persistence" },
-      ],
+      items: ["Spring Boot"],
     },
     {
       category: "Cloud & DevOps",
       description: "Containerization and cloud infrastructure fundamentals.",
-      items: [
-        { name: "Docker", detail: "Containerized application packaging" },
-        { name: "AWS", detail: "Cloud infrastructure & deployment concepts" },
-      ],
+      items: ["Docker", "AWS"],
     },
     {
       category: "Developer Tools",
       description: "Version control and collaborative engineering workflows.",
-      items: [
-        { name: "Git", detail: "Distributed version control" },
-        { name: "GitHub", detail: "Repository management & collaboration" },
-      ],
+      items: ["Git", "GitHub"],
     },
   ] satisfies SkillCategory[],
   experience: [
@@ -172,8 +158,8 @@ export const PORTFOLIO_DATA = {
         "Docker containerization",
       ],
       stack: ["Spring Boot", "Next.js", "TypeScript", "Docker", "RAG", "Render"],
-      githubUrl: null, // Configure verified GitHub repository URL
-      liveUrl: null, // Configure verified live deployment URL
+      githubUrl: "https://github.com/madhankumar2318/Autonomous-AI-Knowledge-worker",
+      liveUrl: "https://autonomous-ai-knowledge-worker.vercel.app/",
       previewType: "ai-knowledge",
     },
     {
@@ -201,8 +187,8 @@ export const PORTFOLIO_DATA = {
         "Supabase",
         "Vercel",
       ],
-      githubUrl: null, // Configure verified GitHub repository URL
-      liveUrl: null, // Configure verified live deployment URL
+      githubUrl: "https://github.com/madhankumar2318/Ai-Grievance-System",
+      liveUrl: "https://ai-grievance-system-beta.vercel.app/",
       previewType: "ai-grievance",
     },
     {
@@ -223,8 +209,8 @@ export const PORTFOLIO_DATA = {
         "Live camera/photo condition snapshots for deposit protection",
       ],
       stack: ["Spring Boot", "React", "Tailwind CSS", "REST APIs", "JWT"],
-      githubUrl: null, // Configure verified GitHub repository URL
-      liveUrl: null, // Configure verified live deployment URL
+      githubUrl: "https://github.com/madhankumar2318/CircleLend",
+      liveUrl: "https://circlelend.vercel.app/",
       previewType: "circlelend",
     },
   ] satisfies ProjectItem[],
