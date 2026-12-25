@@ -55,35 +55,44 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#040917] pt-16 pb-12 lg:flex-row lg:items-center lg:py-0"
+      className="relative overflow-hidden bg-[#040917] pt-16 pb-12 lg:py-0"
     >
-      {/* Desktop Full-Bleed 6K UHD Studio Workspace Background */}
-      <div
-        className={`pointer-events-none absolute inset-0 hidden bg-[#040917] transition-opacity duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 lg:block ${
-          isReady ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <Image
-          ref={desktopImgRef}
-          src="/images/hero-workspace.webp"
-          alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
-          fill
-          priority
-          unoptimized
-          decoding="async"
-          sizes="100vw"
-          onLoad={(e) => revealTogether(e.currentTarget)}
-          className="object-cover object-right"
-        />
+      <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-[1536px] flex-col justify-center lg:min-h-0 lg:h-[clamp(640px,100vh,860px)] lg:flex-row lg:items-center">
+        {/* Desktop Studio Workspace Background (bounded stage scales cleanly with browser zoom) */}
         <div
-          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#040917] via-[#040917]/55 to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#040917]/50 to-transparent"
-          aria-hidden="true"
-        />
-      </div>
+          className={`pointer-events-none absolute inset-0 hidden bg-[#040917] transition-opacity duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 lg:block ${
+            isReady ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <Image
+            ref={desktopImgRef}
+            src="/images/hero-workspace.webp"
+            alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
+            fill
+            priority
+            unoptimized
+            decoding="async"
+            sizes="(max-width: 1536px) 100vw, 1536px"
+            onLoad={(e) => revealTogether(e.currentTarget)}
+            className="object-cover object-right"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#040917] via-[#040917]/55 to-transparent"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#040917]/50 to-transparent"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#040917] to-transparent"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#040917] to-transparent"
+            aria-hidden="true"
+          />
+        </div>
 
       {/* Mobile & Tablet Seamless Top Studio Showcase */}
       <div
@@ -233,6 +242,7 @@ export default function Hero() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
