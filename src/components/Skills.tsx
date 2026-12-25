@@ -1,0 +1,91 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Cloud, Code2, Cpu, GitBranch } from "lucide-react";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
+import TiltCard from "./TiltCard";
+
+const CATEGORY_ICONS: Record<string, React.ReactNode> = {
+  "Programming Languages": <Code2 className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />,
+  Frameworks: <Cpu className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />,
+  "Cloud & DevOps": <Cloud className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />,
+  "Developer Tools": <GitBranch className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />,
+};
+
+export default function Skills() {
+  return (
+    <section
+      id="skills"
+      className="relative scroll-mt-24 border-t border-white/[0.06] bg-[#101827]/25 py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-2xl"
+        >
+          <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
+            Capabilities
+          </p>
+          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
+            Technical Arsenal
+          </h2>
+          <p className="mt-3 text-base text-[#9CA8B8]">
+            Core languages, backend frameworks, cloud platforms, and developer
+            tools I use to design and ship software.
+          </p>
+        </motion.div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {PORTFOLIO_DATA.skills.map((group, idx) => (
+            <motion.div
+              key={group.category}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+            >
+              <TiltCard className="h-full" maxTilt={5}>
+                <div className="glass-panel flex h-full flex-col justify-between rounded-2xl p-6 transition-colors hover:border-[#4C8DFF]/30">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#080B12]/70">
+                        {CATEGORY_ICONS[group.category] ?? (
+                          <Code2 className="h-5 w-5 text-[#4C8DFF]" />
+                        )}
+                      </div>
+                      <h3 className="text-lg font-semibold text-[#F5F7FA]">
+                        {group.category}
+                      </h3>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-[#9CA8B8]">
+                      {group.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {group.items.map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="group/item flex flex-col rounded-xl border border-white/10 bg-[#080B12]/65 px-4 py-2.5 transition-colors hover:border-[#4C8DFF]/40"
+                      >
+                        <span className="text-sm font-semibold text-[#F5F7FA]">
+                          {skill.name}
+                        </span>
+                        <span className="mt-0.5 text-xs text-[#9CA8B8]">
+                          {skill.detail}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </TiltCard>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

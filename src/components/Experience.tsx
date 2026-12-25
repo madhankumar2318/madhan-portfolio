@@ -1,0 +1,106 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
+
+export default function Experience() {
+  return (
+    <section
+      id="experience"
+      className="relative scroll-mt-24 border-t border-white/[0.06] py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-2xl"
+        >
+          <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
+            Career Timeline
+          </p>
+          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
+            Professional Experience
+          </h2>
+        </motion.div>
+
+        <div className="relative mt-12 pl-6 sm:pl-10">
+          {/* Vertical timeline rail */}
+          <div
+            className="absolute top-2 bottom-2 left-2 w-px bg-gradient-to-b from-[#4C8DFF] via-[#9270FF]/60 to-transparent sm:left-3"
+            aria-hidden="true"
+          />
+
+          <div className="space-y-8">
+            {PORTFOLIO_DATA.experience.map((item) => (
+              <motion.article
+                key={`${item.company}-${item.duration}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5 }}
+                className="relative"
+              >
+                {/* Timeline node */}
+                <span
+                  className="absolute -left-[22px] top-7 flex h-4 w-4 items-center justify-center rounded-full border border-[#4C8DFF] bg-[#080B12] shadow-[0_0_14px_rgba(76,141,255,0.65)] sm:-left-[34px]"
+                  aria-hidden="true"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#4C8DFF]" />
+                </span>
+
+                <div className="glass-panel rounded-2xl p-6 sm:p-8">
+                  <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center">
+                    <div>
+                      <div className="inline-flex items-center gap-2 text-xs font-medium text-[#4C8DFF]">
+                        <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{item.company}</span>
+                      </div>
+                      <h3 className="mt-1.5 text-xl font-semibold text-[#F5F7FA] sm:text-2xl">
+                        {item.role}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 text-xs text-[#9CA8B8] sm:items-end">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[#F5F7FA]">
+                        <Calendar
+                          className="h-3.5 w-3.5 text-[#4C8DFF]"
+                          aria-hidden="true"
+                        />
+                        {item.duration}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin
+                          className="h-3.5 w-3.5 text-[#9270FF]"
+                          aria-hidden="true"
+                        />
+                        {item.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <ul className="mt-5 space-y-3">
+                    {item.responsibilities.map((resp) => (
+                      <li
+                        key={resp}
+                        className="flex items-start gap-3 text-sm leading-relaxed text-[#9CA8B8] sm:text-base"
+                      >
+                        <span
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C8DFF]"
+                          aria-hidden="true"
+                        />
+                        <span>{resp}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

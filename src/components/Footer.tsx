@@ -1,0 +1,84 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { ArrowUp, Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
+
+const emptySubscribe = () => () => {};
+
+export default function Footer() {
+  const currentYear = useSyncExternalStore(
+    emptySubscribe,
+    () => new Date().getFullYear(),
+    () => 2026
+  );
+  const { linkedin, github } = PORTFOLIO_DATA.socials;
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <footer className="border-t border-white/[0.08] bg-[#080B12] py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
+        <div>
+          <p className="text-base font-semibold text-[#F5F7FA]">
+            {PORTFOLIO_DATA.personal.displayName}
+          </p>
+          <p className="mt-1 text-xs text-[#9CA8B8]">
+            Software Engineer | AI &amp; Data Science Developer
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${PORTFOLIO_DATA.personal.email}`}
+            aria-label="Email Madhan Kumar S"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-colors hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA]"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+          </a>
+
+          {linkedin.url && (
+            <a
+              href={linkedin.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-colors hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA]"
+            >
+              <LinkedinIcon className="h-4 w-4" />
+            </a>
+          )}
+
+          {github.url && (
+            <a
+              href={github.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#101827]/70 text-[#9CA8B8] transition-colors hover:border-[#9270FF]/40 hover:text-[#F5F7FA]"
+            >
+              <GithubIcon className="h-4 w-4" />
+            </a>
+          )}
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-[#101827]/70 px-3 text-xs font-medium text-[#9CA8B8] transition-colors hover:border-[#4C8DFF]/40 hover:text-[#F5F7FA]"
+          >
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Top</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-8 max-w-6xl border-t border-white/[0.05] px-4 pt-6 text-xs text-[#9CA8B8]/80 sm:px-6">
+        <p>© {currentYear} Madhan Kumar S. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,287 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  CheckCircle2,
+  Mail,
+  Phone,
+  Send,
+  User,
+} from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
+
+export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setError("Please fill in your name, email address, and message.");
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.trim())) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${name.trim()}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+    );
+    window.location.href = `mailto:${PORTFOLIO_DATA.personal.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+  };
+
+  const { linkedin, github } = PORTFOLIO_DATA.socials;
+
+  return (
+    <section
+      id="contact"
+      className="relative scroll-mt-24 border-t border-white/[0.06] bg-[#101827]/25 py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-2xl"
+        >
+          <p className="font-mono text-xs font-medium tracking-widest text-[#4C8DFF] uppercase">
+            Get In Touch
+          </p>
+          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl">
+            Have an idea? Let&apos;s build something meaningful.
+          </h2>
+        </motion.div>
+
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Contact Cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            <div className="glass-panel flex items-center gap-4 rounded-2xl p-5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080B12]/70">
+                <User className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-mono text-[11px] text-[#9CA8B8] uppercase">
+                  Name
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-[#F5F7FA]">
+                  {PORTFOLIO_DATA.personal.displayName}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={`mailto:${PORTFOLIO_DATA.personal.email}`}
+              className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40"
+            >
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080B12]/70">
+                <Mail className="h-5 w-5 text-[#4C8DFF]" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] text-[#9CA8B8] uppercase">
+                  Email
+                </p>
+                <p className="mt-0.5 truncate text-sm font-semibold text-[#F5F7FA] group-hover:text-[#4C8DFF]">
+                  {PORTFOLIO_DATA.personal.email}
+                </p>
+              </div>
+            </a>
+
+            <a
+              href={PORTFOLIO_DATA.personal.phoneHref}
+              className="glass-panel group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-[#4C8DFF]/40"
+            >
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#080B12]/70">
+                <Phone className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-mono text-[11px] text-[#9CA8B8] uppercase">
+                  Phone
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-[#F5F7FA] group-hover:text-[#4C8DFF]">
+                  {PORTFOLIO_DATA.personal.phone}
+                </p>
+              </div>
+            </a>
+
+            <div className="grid grid-cols-2 gap-4">
+              {linkedin.url ? (
+                <a
+                  href={linkedin.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-panel flex items-center gap-3 rounded-2xl p-4 transition-colors hover:border-[#4C8DFF]/40"
+                >
+                  <LinkedinIcon className="h-5 w-5 text-[#4C8DFF]" />
+                  <span className="text-sm font-semibold text-[#F5F7FA]">
+                    LinkedIn
+                  </span>
+                </a>
+              ) : (
+                <div
+                  title={linkedin.placeholderNote}
+                  className="glass-panel flex items-center gap-3 rounded-2xl p-4 opacity-75"
+                >
+                  <LinkedinIcon className="h-5 w-5 text-[#4C8DFF]" />
+                  <div>
+                    <span className="block text-sm font-semibold text-[#F5F7FA]">
+                      LinkedIn
+                    </span>
+                    <span className="text-[11px] text-[#9CA8B8]">
+                      URL configurable
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {github.url ? (
+                <a
+                  href={github.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass-panel flex items-center gap-3 rounded-2xl p-4 transition-colors hover:border-[#9270FF]/40"
+                >
+                  <GithubIcon className="h-5 w-5 text-[#9270FF]" />
+                  <span className="text-sm font-semibold text-[#F5F7FA]">
+                    GitHub
+                  </span>
+                </a>
+              ) : (
+                <div
+                  title={github.placeholderNote}
+                  className="glass-panel flex items-center gap-3 rounded-2xl p-4 opacity-75"
+                >
+                  <GithubIcon className="h-5 w-5 text-[#9270FF]" />
+                  <div>
+                    <span className="block text-sm font-semibold text-[#F5F7FA]">
+                      GitHub
+                    </span>
+                    <span className="text-[11px] text-[#9CA8B8]">
+                      URL configurable
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="glass-panel rounded-3xl p-6 sm:p-8"
+            >
+              <h3 className="text-lg font-semibold text-[#F5F7FA]">
+                Send a Message
+              </h3>
+              <p className="mt-1 text-sm text-[#9CA8B8]">
+                Reach out directly for software engineering opportunities,
+                internships, or project collaborations.
+              </p>
+
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-xs font-medium text-[#9CA8B8]"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Recruiter / Hiring Manager"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#080B12]/80 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-xs font-medium text-[#9CA8B8]"
+                  >
+                    Email Address
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@company.com"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#080B12]/80 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-xs font-medium text-[#9CA8B8]"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Share details about the role or project..."
+                  className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-[#080B12]/80 px-4 py-3 text-sm text-[#F5F7FA] placeholder:text-[#9CA8B8]/50 focus:border-[#4C8DFF] focus:outline-none"
+                  required
+                />
+              </div>
+
+              {error && (
+                <p
+                  role="alert"
+                  className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs text-red-300"
+                >
+                  {error}
+                </p>
+              )}
+
+              {submitted && !error && (
+                <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-300">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    Opening your email client to send the message to{" "}
+                    {PORTFOLIO_DATA.personal.email}.
+                  </span>
+                </p>
+              )}
+
+              <div className="mt-6 flex justify-end">
+                <button
+                  type="submit"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-6 py-2.5 text-sm font-semibold text-[#080B12] shadow-[0_8px_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  <span>Send Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
