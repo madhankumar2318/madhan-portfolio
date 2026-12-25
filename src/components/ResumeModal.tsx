@@ -47,6 +47,10 @@ function PdfSectionHeading({ title }: { title: string }) {
   );
 }
 
+function formatPdfPeriod(period: string): string {
+  return period.replace(/August/g, "Aug.").replace(/September/g, "Sep.");
+}
+
 export default function ResumeModal({ open, onClose }: ResumeModalProps) {
   const onCloseRef = useRef(onClose);
 
@@ -220,7 +224,9 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                         ? edu.score
                         : `${edu.degree} — ${edu.score}`}
                     </span>
-                    <span className="shrink-0 text-[10px]">{edu.period}</span>
+                    <span className="shrink-0 text-[10px]">
+                      {formatPdfPeriod(edu.period)}
+                    </span>
                   </div>
                 </div>
               ))}
@@ -249,12 +255,12 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
               <PdfSectionHeading title="Experience" />
               {experience.map((exp) => (
                 <div key={exp.company} className="text-[10.5px] leading-snug">
-                  <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     <span className="font-bold text-[#111827]">
                       {exp.role}
                     </span>
                     <span className="shrink-0 text-[10px] text-[#374151]">
-                      {exp.duration}
+                      {formatPdfPeriod(exp.duration)}
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between gap-2 italic text-[#374151]">
