@@ -65,7 +65,7 @@ export default function Hero() {
       </div>
 
       {/* Mobile & Tablet Seamless Top Studio Showcase (crops out empty left wall, melts into #040917) */}
-      <div className="relative h-[230px] w-full overflow-hidden min-[375px]:h-[260px] sm:h-[340px] lg:hidden">
+      <div className="relative h-[245px] w-full overflow-hidden min-[375px]:h-[270px] sm:h-[340px] lg:hidden">
         <div className="absolute inset-y-0 right-0 w-[172%] max-w-none sm:w-[134%]">
           <Image
             src="/images/hero-workspace.webp"
@@ -74,16 +74,16 @@ export default function Hero() {
             priority
             unoptimized
             sizes="175vw"
-            className="object-cover object-[center_44%]"
+            className="object-cover object-[center_52%]"
           />
         </div>
         {/* Smooth atmospheric edge melts into #040917 */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#040917]/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#040917]/80 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#040917] via-[#040917]/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#040917] via-[#040917]/65 to-transparent"
           aria-hidden="true"
         />
         <div
@@ -95,7 +95,7 @@ export default function Hero() {
       {/* Subtle Ambient WebGL Studio Dust Motes on Desktop */}
       <HeroCanvas />
 
-      <div className="relative z-10 -mt-6 mx-auto w-full max-w-6xl px-4 sm:-mt-8 sm:px-6 lg:mt-0">
+      <div className="relative z-10 mt-2 mx-auto w-full max-w-6xl px-4 sm:mt-3 sm:px-6 lg:mt-0">
         <div className="max-w-[490px]">
           <div className="hero-stagger mb-4 inline-flex items-center gap-2 rounded-full border border-[#7698FF]/20 bg-[#050C1F]/85 px-3 py-1.5 text-[11px] font-medium tracking-wide text-[#CBD5E1] backdrop-blur-md sm:mb-5 sm:px-3.5 sm:text-xs">
             <span className="h-2 w-2 rounded-full bg-[#4C8DFF] shadow-[0_0_10px_#4C8DFF]" />
@@ -149,10 +149,10 @@ export default function Hero() {
           </p>
 
           {/* Primary CTAs */}
-          <div className="hero-stagger mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
+          <div className="hero-stagger mt-6 flex flex-col gap-3 min-[430px]:flex-row min-[430px]:flex-wrap min-[430px]:items-center sm:mt-8 sm:gap-3.5">
             <a
               href="#projects"
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-4 py-2.5 text-xs font-semibold text-[#040917] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-sm"
+              className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#040917] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white min-[430px]:w-auto sm:min-h-[48px] sm:px-6"
             >
               <span>Explore My Projects</span>
               <ArrowUpRight
@@ -164,7 +164,7 @@ export default function Hero() {
             <a
               href={PORTFOLIO_DATA.personal.resumePath}
               download="Madhan_Kumar_S_Resume.pdf"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#7698FF]/20 bg-[#050C1F]/80 px-4 py-2.5 text-xs font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/50 hover:bg-[#091430] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:min-h-[48px] sm:px-6 sm:py-3 sm:text-sm"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#7698FF]/20 bg-[#050C1F]/80 px-5 py-3 text-sm font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/50 hover:bg-[#091430] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] min-[430px]:w-auto sm:min-h-[48px] sm:px-6"
             >
               <Download className="h-4 w-4 text-[#4C8DFF]" aria-hidden="true" />
               <span>Download Resume</span>
