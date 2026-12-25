@@ -66,22 +66,25 @@ export default function Certifications() {
                 <h3 className="mt-4 text-base font-semibold leading-snug text-[#F5F7FA]">
                   {cert.title}
                 </h3>
-                <p className="mt-1.5 font-mono text-xs text-[#4C8DFF]">
-                  {cert.issuer}
-                </p>
               </div>
 
-              {cert.verificationUrl && (
-                <a
-                  href={cert.verificationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#9CA8B8] transition-colors hover:text-[#F5F7FA]"
-                >
-                  <span>Verify Credential</span>
-                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
-              )}
+              <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
+                <p className="text-xs font-medium text-[#9CA8B8]">
+                  {cert.issuer}
+                </p>
+
+                {cert.verificationUrl && (
+                  <a
+                    href={cert.verificationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#9CA8B8] transition-colors hover:text-[#F5F7FA]"
+                  >
+                    <span>Verify</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </motion.div>
           ))}
         </div>
