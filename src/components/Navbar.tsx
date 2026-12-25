@@ -2,14 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { FileText, Menu, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { BrandMark } from "./BrandIcons";
+import ResumeModal from "./ResumeModal";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
     const sectionIds = PORTFOLIO_DATA.navigation.map((item) => item.id);
@@ -62,7 +64,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4C8DFF] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#040917]"
@@ -123,14 +126,17 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <a
-            href={PORTFOLIO_DATA.personal.resumePath}
-            download="Madhan_Kumar_S_Resume.pdf"
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              setResumeOpen(true);
+            }}
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#4C8DFF] px-3 py-2 text-xs font-semibold text-[#040917] shadow-[0_0_24px_rgba(76,141,255,0.28)] transition-all hover:bg-[#669eff] hover:shadow-[0_0_28px_rgba(76,141,255,0.45)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:gap-2 sm:px-4"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>
-          </a>
+          </button>
 
           <button
             type="button"
@@ -184,5 +190,8 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </header>
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+    </>
   );
 }
