@@ -10,10 +10,17 @@ import SectionDivider from "./SectionDivider";
 import SectionHeader from "./SectionHeader";
 
 export default function Projects() {
-  const [selectedTech, setSelectedTech] = useState<string | null>(null);
+  const [selectedTag, setSelectedTag] = useState<{
+    projectId: string;
+    tech: string;
+  } | null>(null);
 
-  const toggleTech = (tech: string) => {
-    setSelectedTech((prev) => (prev === tech ? null : tech));
+  const toggleTech = (projectId: string, tech: string) => {
+    setSelectedTag((prev) =>
+      prev?.projectId === projectId && prev.tech === tech
+        ? null
+        : { projectId, tech }
+    );
   };
 
   return (
@@ -41,32 +48,19 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+          className="max-w-2xl"
         >
-          <div className="max-w-2xl">
-            <SectionHeader
-              eyebrow="Selected Work"
-              title="Featured Projects"
-              description="Full-stack systems combining Spring Boot backends, modern React & Next.js interfaces, and applied AI workflows."
-              accent="violet"
-            />
-          </div>
-
-          {selectedTech && (
-            <button
-              type="button"
-              onClick={() => setSelectedTech(null)}
-              className="self-start rounded-full border border-[#4C8DFF]/40 bg-[#4C8DFF]/15 px-3.5 py-1.5 font-mono text-xs text-[#F5F7FA] transition-colors hover:bg-[#4C8DFF]/25 sm:self-auto"
-            >
-              Highlighting: {selectedTech} ×
-            </button>
-          )}
+          <SectionHeader
+            eyebrow="Selected Work"
+            title="Featured Projects"
+            description="Full-stack systems combining Spring Boot backends, modern React & Next.js interfaces, and applied AI workflows."
+            accent="violet"
+          />
         </motion.div>
 
         <div className="mt-12 space-y-10">
           {PORTFOLIO_DATA.projects.map((project, index) => {
-            const matchesSelectedTech =
-              selectedTech !== null && project.stack.includes(selectedTech);
+            const isProjectHighlighted = selectedTag?.projectId === project.id;
             const isReversed = index % 2 === 1;
 
             return (
@@ -80,7 +74,7 @@ export default function Projects() {
                 {/* Animated Border Beam Wrapper (card stays completely stationary) */}
                 <div
                   className={`group relative overflow-hidden rounded-3xl p-[1.5px] transition-all duration-300 ${
-                    matchesSelectedTech
+                    isProjectHighlighted
                       ? "bg-gradient-to-br from-[#4C8DFF]/70 via-[#9270FF]/50 to-white/10 shadow-[0_0_40px_rgba(76,141,255,0.14)]"
                       : "bg-white/[0.08] hover:shadow-[0_20px_50px_rgba(2,6,18,0.6)]"
                   }`}
@@ -89,7 +83,7 @@ export default function Projects() {
                   <div
                     aria-hidden="true"
                     className={`animate-border-beam pointer-events-none absolute -inset-[100%] transition-opacity duration-500 ${
-                      matchesSelectedTech
+                      isProjectHighlighted
                         ? "opacity-75"
                         : "opacity-0 group-hover:opacity-100"
                     }`}
@@ -102,9 +96,9 @@ export default function Projects() {
                     <div className="glass-panel rounded-[22.5px] p-5 sm:p-6 lg:p-7">
                       {/* Upper Two-Column Body: Visual Preview + Project Details */}
                       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-                        {/* Visual Preview */}
+                        {/* Visual Preview (7 columns for sharper inline UI clarity) */}
                         <div
-                          className={`lg:col-span-6 ${
+                          className={`lg:col-span-7 ${
                             isReversed ? "lg:order-2" : "lg:order-1"
                           }`}
                         >
@@ -113,7 +107,7 @@ export default function Projects() {
 
                         {/* Project Details & Key Features */}
                         <div
-                          className={`lg:col-span-6 ${
+                          className={`lg:col-span-5 ${
                             isReversed ? "lg:order-1" : "lg:order-2"
                           }`}
                         >
@@ -173,14 +167,16 @@ export default function Projects() {
                           aria-label={`${project.title} technologies`}
                         >
                           {project.stack.map((tech) => {
-                            const isSelected = selectedTech === tech;
+                            const isSelected =
+                              selectedTag?.projectId === project.id &&
+                              selectedTag.tech === tech;
                             return (
                               <button
                                 key={tech}
                                 type="button"
-                                onClick={() => toggleTech(tech)}
+                                onClick={() => toggleTech(project.id, tech)}
                                 aria-pressed={isSelected}
-                                title={`Highlight projects using ${tech}`}
+                                title={`${tech} (${project.title})`}
                                 className={`min-h-[30px] rounded-lg border px-2.5 py-1 font-mono text-xs transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] ${
                                   isSelected
                                     ? "border-[#4C8DFF] bg-[#4C8DFF]/20 text-[#F5F7FA] shadow-[0_0_16px_rgba(76,141,255,0.25)]"

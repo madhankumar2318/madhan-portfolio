@@ -25,12 +25,9 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
     ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
     : project.id;
 
-  const aspectClass =
-    project.imageAspect === "standard" ? "aspect-[4/3]" : "aspect-[19/10]";
-
   return (
     <>
-      <div className="overflow-hidden rounded-2xl border border-[#7698FF]/18 bg-[#040917] shadow-[0_20px_50px_rgba(2,6,18,0.6)]">
+      <div className="overflow-hidden rounded-2xl border border-[#7698FF]/18 bg-[#040917] shadow-[0_20px_50px_rgba(2,6,18,0.6)] transition-colors duration-300 hover:border-[#4C8DFF]/45">
         {/* Sleek Dark Browser Window Chrome */}
         <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#071127]/90 px-3.5 py-2.5">
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -54,23 +51,22 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
           </button>
         </div>
 
-        {/* Full Widescreen Project Screenshot (zero side cropping on desktop & mobile) */}
+        {/* Full Uncropped Project Screenshot (exact natural aspect ratio & crisp downscaling) */}
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label={`View full screenshot of ${project.title}`}
-          className="group/img relative block w-full overflow-hidden bg-[#040917] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4C8DFF]"
+          className="block w-full overflow-hidden bg-[#040917] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4C8DFF]"
         >
-          <div className={`relative w-full ${aspectClass}`}>
-            <Image
-              src={project.imageSrc}
-              alt={project.imageAlt}
-              fill
-              unoptimized
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-top transition-transform duration-500 ease-out md:group-hover/img:scale-[1.02]"
-            />
-          </div>
+          <Image
+            src={project.imageSrc}
+            alt={project.imageAlt}
+            width={project.imageWidth}
+            height={project.imageHeight}
+            quality={95}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 750px"
+            className="block h-auto w-full"
+          />
         </button>
       </div>
 
@@ -117,16 +113,14 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
               </div>
             </div>
 
-            <div
-              className={`relative w-full max-h-[82vh] bg-[#040917] ${aspectClass}`}
-            >
+            <div className="flex max-h-[82vh] items-center justify-center overflow-auto bg-[#040917] p-2 sm:p-4">
               <Image
                 src={project.imageSrc}
                 alt={project.imageAlt}
-                fill
+                width={project.imageWidth}
+                height={project.imageHeight}
                 unoptimized
-                sizes="100vw"
-                className="object-contain"
+                className="h-auto max-h-[78vh] w-auto max-w-full rounded-lg object-contain"
               />
             </div>
           </div>

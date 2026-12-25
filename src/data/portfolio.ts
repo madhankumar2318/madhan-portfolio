@@ -39,7 +39,8 @@ export interface ProjectItem {
   liveUrl: string | null;
   imageSrc: string;
   imageAlt: string;
-  imageAspect?: "wide" | "standard";
+  imageWidth: number;
+  imageHeight: number;
   previewType: "ai-knowledge" | "ai-grievance" | "circlelend";
 }
 
@@ -166,6 +167,8 @@ export const PORTFOLIO_DATA = {
       imageSrc: "/images/project-ai-knowledge.jpg",
       imageAlt:
         "Autonomous AI Knowledge Worker dashboard showing live tech news, category filters, and AI assistant interface",
+      imageWidth: 1897,
+      imageHeight: 966,
       previewType: "ai-knowledge",
     },
     {
@@ -198,6 +201,8 @@ export const PORTFOLIO_DATA = {
       imageSrc: "/images/project-ai-grievance.jpg",
       imageAlt:
         "AI Grievance System role-based access portal for Citizen User, Authority Officer, and Chief Admin",
+      imageWidth: 1890,
+      imageHeight: 953,
       previewType: "ai-grievance",
     },
     {
@@ -223,7 +228,8 @@ export const PORTFOLIO_DATA = {
       imageSrc: "/images/project-circlelend.jpg",
       imageAlt:
         "CircleLend neighborhood sharing platform showing hero banner, radius filter, and item cards including Ladder, SS Bat, iPhone 17, and DSLR Camera",
-      imageAspect: "standard",
+      imageWidth: 1220,
+      imageHeight: 948,
       previewType: "circlelend",
     },
   ] satisfies ProjectItem[],
