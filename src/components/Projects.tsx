@@ -67,6 +67,7 @@ export default function Projects() {
           {PORTFOLIO_DATA.projects.map((project, index) => {
             const matchesSelectedTech =
               selectedTech !== null && project.stack.includes(selectedTech);
+            const isReversed = index % 2 === 1;
 
             return (
               <motion.article
@@ -99,20 +100,20 @@ export default function Projects() {
                   />
                   <div className="relative overflow-hidden rounded-[22.5px] bg-[#050C1F]">
                     <div className="glass-panel rounded-[22.5px] p-4 sm:p-8">
-                    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-                      {/* Visual Preview Column */}
-                      <div
-                        className={`lg:col-span-6 ${
-                          index % 2 === 1 ? "lg:order-2" : ""
-                        }`}
-                      >
-                        <ProjectPreview project={project} />
-                      </div>
-
-                        {/* Details Column */}
+                      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-5">
+                        {/* Block A: Visual Preview */}
                         <div
-                          className={`flex flex-col justify-between lg:col-span-6 ${
-                            index % 2 === 1 ? "lg:order-1" : ""
+                          className={`lg:col-span-6 lg:row-start-1 ${
+                            isReversed ? "lg:col-start-7" : "lg:col-start-1"
+                          }`}
+                        >
+                          <ProjectPreview project={project} />
+                        </div>
+
+                        {/* Block B: Project Info & Features */}
+                        <div
+                          className={`flex flex-col justify-between lg:col-span-6 lg:row-start-1 lg:row-span-2 ${
+                            isReversed ? "lg:col-start-1" : "lg:col-start-7"
                           }`}
                         >
                           <div>
@@ -137,34 +138,6 @@ export default function Projects() {
                               {project.overview}
                             </p>
 
-                            {/* Interactive Technology Stack Tags */}
-                            <div
-                              className="mt-4 flex flex-wrap gap-2"
-                              role="group"
-                              aria-label={`${project.title} technologies`}
-                            >
-                              {project.stack.map((tech) => {
-                                const isSelected = selectedTech === tech;
-                                return (
-                                  <button
-                                    key={tech}
-                                    type="button"
-                                    onClick={() => toggleTech(tech)}
-                                    aria-pressed={isSelected}
-                                    title={`Highlight projects using ${tech}`}
-                                    className={`min-h-[30px] rounded-lg border px-2.5 py-1 font-mono text-xs transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] ${
-                                      isSelected
-                                        ? "border-[#4C8DFF] bg-[#4C8DFF]/20 text-[#F5F7FA] shadow-[0_0_16px_rgba(76,141,255,0.25)]"
-                                        : "border-[#7698FF]/15 bg-[#040917]/75 text-[#F5F7FA] hover:border-[#4C8DFF]/45 hover:bg-[#4C8DFF]/10"
-                                    }`}
-                                  >
-                                    {tech}
-                                  </button>
-                                );
-                              })}
-                            </div>
-
-                            {/* Full Purpose & Key Features */}
                             <div className="mt-5 border-t border-white/[0.07] pt-4">
                               <p className="text-sm leading-relaxed text-[#9CA8B8]">
                                 {project.purpose}
@@ -189,9 +162,43 @@ export default function Projects() {
                               </ul>
                             </div>
                           </div>
+                        </div>
+
+                        {/* Block C: Tech Stack & Action Buttons (directly under Preview on desktop, bottom on mobile) */}
+                        <div
+                          className={`flex flex-col justify-between gap-4 border-t border-white/[0.08] pt-4 lg:col-span-6 lg:row-start-2 lg:border-t-0 lg:pt-0 ${
+                            isReversed ? "lg:col-start-7" : "lg:col-start-1"
+                          }`}
+                        >
+                          {/* Interactive Technology Stack Tags */}
+                          <div
+                            className="flex flex-wrap gap-2"
+                            role="group"
+                            aria-label={`${project.title} technologies`}
+                          >
+                            {project.stack.map((tech) => {
+                              const isSelected = selectedTech === tech;
+                              return (
+                                <button
+                                  key={tech}
+                                  type="button"
+                                  onClick={() => toggleTech(tech)}
+                                  aria-pressed={isSelected}
+                                  title={`Highlight projects using ${tech}`}
+                                  className={`min-h-[30px] rounded-lg border px-2.5 py-1 font-mono text-xs transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] ${
+                                    isSelected
+                                      ? "border-[#4C8DFF] bg-[#4C8DFF]/20 text-[#F5F7FA] shadow-[0_0_16px_rgba(76,141,255,0.25)]"
+                                      : "border-[#7698FF]/15 bg-[#040917]/75 text-[#F5F7FA] hover:border-[#4C8DFF]/45 hover:bg-[#4C8DFF]/10"
+                                  }`}
+                                >
+                                  {tech}
+                                </button>
+                              );
+                            })}
+                          </div>
 
                           {/* Action Buttons */}
-                          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-5">
+                          <div className="flex flex-wrap items-center gap-3">
                             {project.githubUrl ? (
                               <a
                                 href={project.githubUrl}
@@ -231,8 +238,8 @@ export default function Projects() {
                       </div>
                     </div>
                   </div>
-                  </div>
-                </motion.article>
+                </div>
+              </motion.article>
             );
           })}
         </div>

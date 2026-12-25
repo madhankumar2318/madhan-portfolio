@@ -71,10 +71,6 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
               className="object-cover object-top transition-transform duration-500 ease-out md:group-hover/img:scale-[1.02]"
             />
           </div>
-          <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#040917]/85 px-2.5 py-1 text-[10px] font-medium text-[#F5F7FA] opacity-0 backdrop-blur-md transition-opacity duration-200 md:group-hover/img:opacity-100">
-            <Maximize2 className="h-3 w-3 text-[#4C8DFF]" aria-hidden="true" />
-            Click to expand
-          </span>
         </button>
       </div>
 
