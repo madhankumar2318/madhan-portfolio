@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { BrandMark } from "./BrandIcons";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
@@ -82,9 +83,7 @@ export default function Navbar() {
           href="#home"
           className="group flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-gradient-to-br from-[#4C8DFF]/25 to-[#9270FF]/25 font-mono text-xs font-semibold tracking-wider text-[#F5F7FA] transition-colors group-hover:border-[#4C8DFF]/50">
-            MK
-          </span>
+          <BrandMark className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
           <span className="hidden text-sm font-semibold tracking-tight text-[#F5F7FA] sm:inline">
             Madhan Kumar S
           </span>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mk-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E1B3D" />
+      <stop offset="100%" stop-color="#040917" />
+    </linearGradient>
+    <linearGradient id="mk-border" x1="3" y1="3" x2="61" y2="61" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4C8DFF" />
+      <stop offset="55%" stop-color="#6F7EFF" />
+      <stop offset="100%" stop-color="#9270FF" />
+    </linearGradient>
+    <linearGradient id="mk-accent" x1="38" y1="20" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5CA3FF" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+    <radialGradient id="mk-glow" cx="0.22" cy="0.2" r="0.72">
+      <stop offset="0%" stop-color="#4C8DFF" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#4C8DFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer studio badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#mk-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#mk-glow)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#mk-border)" stroke-width="2.5" />
+
+  <!-- Geometric M -->
+  <path
+    d="M13 44V20L21 32.5L29 20V44"
+    stroke="#F5F7FA"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Geometric K (accent arms anchored cleanly into crisp white stem) -->
+  <path
+    d="M50.5 20L38.5 32L50.5 44"
+    stroke="url(#mk-accent)"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M37.5 20V44"
+    stroke="#F5F7FA"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
