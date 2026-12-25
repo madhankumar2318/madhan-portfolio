@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ArrowUpRight, Download } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
@@ -15,7 +16,7 @@ export default function Hero() {
     ).matches;
     if (prefersReduced || !containerRef.current) return;
 
-      const ctx = gsap.context(() => {
+    const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
         y: 22,
         opacity: 0,
@@ -40,50 +41,98 @@ export default function Hero() {
     <section
       id="home"
       ref={containerRef}
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#080B12] pt-24 pb-16 sm:pt-28 lg:pb-12"
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#080B12] pt-24 pb-12 sm:pt-28 lg:py-0"
     >
-      {/* Subtle architectural grid & ambient gradients */}
+      {/* Desktop Full-Bleed Studio Workspace Background */}
+      <div className="pointer-events-none absolute inset-0 hidden lg:block">
+        <Image
+          src="/images/hero-workspace.jpg"
+          alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
+          fill
+          priority
+          sizes="100vw"
+          quality={95}
+          className="object-cover object-[58%_center]"
+        />
+        {/* Subtle left-side & bottom vignette so hero text reads effortlessly while keeping the desk vivid */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#080B12]/78 via-[#080B12]/22 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#080B12] via-[#080B12]/40 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#080B12]/55 to-transparent"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Subtle Ambient WebGL Studio Dust Motes on Desktop */}
+      <HeroCanvas />
+
+      {/* Mobile Subtle Ambient Background Glow */}
       <div
-        className="bg-grid-subtle pointer-events-none absolute inset-0 opacity-50"
+        className="pointer-events-none absolute -top-24 left-[-10%] h-[340px] w-[340px] rounded-full bg-[#4C8DFF]/12 blur-[120px] lg:hidden"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -top-40 left-[-10%] h-[420px] w-[420px] rounded-full bg-[#4C8DFF]/12 blur-[130px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 right-[-8%] h-[380px] w-[380px] rounded-full bg-[#9270FF]/10 blur-[130px]"
+        className="pointer-events-none absolute bottom-10 right-[-10%] h-[300px] w-[300px] rounded-full bg-[#9270FF]/12 blur-[120px] lg:hidden"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8">
-        {/* Left: Introduction */}
-        <div className="lg:col-span-6">
-          <div className="hero-stagger mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#101827]/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#9CA8B8] backdrop-blur-md">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="max-w-[490px]">
+          <div className="hero-stagger mb-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#0b111e]/75 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#CBD5E1] backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-[#4C8DFF] shadow-[0_0_10px_#4C8DFF]" />
             Available for Software Engineering &amp; AI Roles
           </div>
 
-          <h1 className="hero-stagger text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-            {PORTFOLIO_DATA.personal.name}
-          </h1>
-
-          <div className="hero-stagger mt-4 space-y-2">
-            <div className="inline-block">
-              <p className="bg-gradient-to-r from-[#4C8DFF] via-[#89AFFF] to-[#9270FF] bg-clip-text text-lg font-semibold tracking-tight text-transparent sm:text-2xl">
-                {PORTFOLIO_DATA.personal.primaryRole}
-              </p>
-              <span
-                className="hero-underline mt-1 block h-[2px] w-full rounded-full bg-gradient-to-r from-[#4C8DFF] via-[#9270FF] to-transparent"
-                aria-hidden="true"
+          <div className="hero-stagger relative inline-block">
+            <h1 className="text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+              {PORTFOLIO_DATA.personal.name}
+            </h1>
+            {/* Curved electric-blue brush accent under the right portion of the name */}
+            <svg
+              viewBox="0 0 260 16"
+              fill="none"
+              aria-hidden="true"
+              className="hero-underline pointer-events-none ml-auto mt-0.5 h-3 w-44 sm:w-60"
+            >
+              <path
+                d="M4 11.5C74 4.5 178 3.2 256 7.5"
+                stroke="url(#hero-blue-stroke)"
+                strokeWidth="3"
+                strokeLinecap="round"
               />
-            </div>
-            <p className="font-mono text-[11px] tracking-wider text-[#9CA8B8] uppercase sm:text-sm">
+              <defs>
+                <linearGradient
+                  id="hero-blue-stroke"
+                  x1="4"
+                  y1="11"
+                  x2="256"
+                  y2="7"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stopColor="#4C8DFF" stopOpacity="0.2" />
+                  <stop offset="0.35" stopColor="#4C8DFF" />
+                  <stop offset="1" stopColor="#60A5FA" stopOpacity="0.7" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div className="hero-stagger mt-3 space-y-2">
+            <p className="bg-gradient-to-r from-[#60A5FA] via-[#89AFFF] to-[#9270FF] bg-clip-text text-lg font-semibold tracking-tight text-transparent sm:text-2xl">
+              {PORTFOLIO_DATA.personal.primaryRole}
+            </p>
+            <p className="font-mono text-[11px] tracking-wider text-[#CBD5E1]/90 uppercase sm:text-sm">
               {PORTFOLIO_DATA.personal.secondaryRole}
             </p>
           </div>
 
-          <p className="hero-stagger mt-6 max-w-xl text-base leading-relaxed text-[#9CA8B8] sm:text-lg">
+          <p className="hero-stagger mt-5 max-w-[440px] text-base leading-relaxed text-[#CBD5E1]/90 sm:text-lg">
             &ldquo;{PORTFOLIO_DATA.personal.tagline}&rdquo;
           </p>
 
@@ -91,7 +140,7 @@ export default function Hero() {
           <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3.5">
             <a
               href="#projects"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#080B12] shadow-[0_8px_30px_rgba(76,141,255,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.45)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-6"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#080B12] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-6"
             >
               <span>Explore My Projects</span>
               <ArrowUpRight
@@ -103,7 +152,7 @@ export default function Hero() {
             <a
               href={PORTFOLIO_DATA.personal.resumePath}
               download="Madhan_Kumar_S_Resume.pdf"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/12 bg-[#101827]/70 px-5 py-3 text-sm font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/45 hover:bg-[#101827] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:px-6"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/15 bg-[#0b111e]/75 px-5 py-3 text-sm font-semibold text-[#F5F7FA] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4C8DFF]/50 hover:bg-[#101827] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] sm:px-6"
             >
               <Download className="h-4 w-4 text-[#4C8DFF]" aria-hidden="true" />
               <span>Download Resume</span>
@@ -111,9 +160,18 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: Interactive 3D Sculpture */}
-        <div className="relative h-[270px] w-full sm:h-[380px] lg:col-span-6 lg:h-[520px]">
-          <HeroCanvas />
+        {/* Mobile & Tablet Workspace Visual Card (shows full desk cleanly without cropping) */}
+        <div className="hero-stagger relative mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#080B12] shadow-[0_24px_60px_rgba(0,0,0,0.65)] lg:hidden">
+          <div className="relative aspect-video w-full">
+            <Image
+              src="/images/hero-workspace.jpg"
+              alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 0px"
+              className="object-cover object-[65%_center]"
+            />
+          </div>
         </div>
       </div>
     </section>
