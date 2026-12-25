@@ -43,28 +43,24 @@ export default function Hero() {
       ref={containerRef}
       className="relative flex min-h-screen items-center overflow-hidden bg-[#080B12] pt-24 pb-12 sm:pt-28 lg:py-0"
     >
-      {/* Desktop Full-Bleed Studio Workspace Background */}
-      <div className="pointer-events-none absolute inset-0 hidden lg:block">
+      {/* Desktop Full-Bleed UHD Studio Workspace Background */}
+      <div className="pointer-events-none absolute inset-0 hidden bg-[#070B14] lg:block">
         <Image
-          src="/images/hero-workspace.jpg"
+          src="/images/hero-workspace.webp"
           alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
           fill
           priority
+          unoptimized
           sizes="100vw"
-          quality={95}
-          className="object-cover object-[58%_center]"
+          className="object-cover object-right"
         />
-        {/* Subtle left-side & bottom vignette so hero text reads effortlessly while keeping the desk vivid */}
+        {/* Subtle bottom & top edge blend into page background */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#080B12]/78 via-[#080B12]/22 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080B12] via-[#080B12]/35 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#080B12] via-[#080B12]/40 to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#080B12]/55 to-transparent"
+          className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#080B12]/45 to-transparent"
           aria-hidden="true"
         />
       </div>
@@ -164,12 +160,13 @@ export default function Hero() {
         <div className="hero-stagger relative mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#080B12] shadow-[0_24px_60px_rgba(0,0,0,0.65)] lg:hidden">
           <div className="relative aspect-video w-full">
             <Image
-              src="/images/hero-workspace.jpg"
+              src="/images/hero-workspace.webp"
               alt="Developer workstation with coding laptop, desk lamp, stacked books, headphones, and glowing moon lamp"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 0px"
-              className="object-cover object-[65%_center]"
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-[68%_center]"
             />
           </div>
         </div>
