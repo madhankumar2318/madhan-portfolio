@@ -69,7 +69,7 @@ export default function Certifications() {
               </div>
 
               <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
-                <p className="text-xs font-medium text-[#9CA8B8]">
+                <p className="text-xs font-medium text-[#89AFFF]">
                   {cert.issuer}
                 </p>
 
