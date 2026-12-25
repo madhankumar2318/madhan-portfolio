@@ -81,10 +81,10 @@ export default function Navbar() {
         {/* Brand Monogram */}
         <a
           href="#home"
-          className="group flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
+          className="group flex min-w-0 items-center gap-2 rounded-lg sm:gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
         >
           <BrandMark className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
-          <span className="hidden text-sm font-semibold tracking-tight text-[#F5F7FA] sm:inline">
+          <span className="hidden text-[13px] font-semibold tracking-tight whitespace-nowrap text-[#F5F7FA] min-[360px]:inline sm:text-sm">
             Madhan Kumar S
           </span>
         </a>
