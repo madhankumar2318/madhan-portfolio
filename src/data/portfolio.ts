@@ -1,7 +1,6 @@
 export interface SocialLinkConfig {
   label: string;
   url: string | null;
-  placeholderNote: string;
 }
 
 export interface EducationItem {
@@ -40,7 +39,6 @@ export interface ProjectItem {
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
-  previewType: "ai-knowledge" | "ai-grievance" | "circlelend";
 }
 
 export interface CertificationItem {
@@ -69,17 +67,14 @@ export const PORTFOLIO_DATA = {
     linkedin: {
       label: "LinkedIn",
       url: "https://www.linkedin.com/in/madhan-kumar-019831360/",
-      placeholderNote: "LinkedIn profile URL",
     } satisfies SocialLinkConfig,
     github: {
       label: "GitHub",
       url: "https://github.com/madhankumar2318",
-      placeholderNote: "GitHub profile URL",
     } satisfies SocialLinkConfig,
     leetcode: {
       label: "LeetCode",
       url: "https://leetcode.com/u/madhanSK/",
-      placeholderNote: "LeetCode profile URL",
     } satisfies SocialLinkConfig,
   },
   navigation: [
@@ -167,7 +162,6 @@ export const PORTFOLIO_DATA = {
         "Autonomous AI Knowledge Worker dashboard showing live tech news, category filters, and AI assistant interface",
       imageWidth: 1897,
       imageHeight: 966,
-      previewType: "ai-knowledge",
     },
     {
       id: "ai-grievance-system",
@@ -200,7 +194,6 @@ export const PORTFOLIO_DATA = {
         "AI Grievance System role-based access portal for Citizen User, Authority Officer, and Chief Admin",
       imageWidth: 1890,
       imageHeight: 953,
-      previewType: "ai-grievance",
     },
     {
       id: "circlelend",
@@ -226,7 +219,6 @@ export const PORTFOLIO_DATA = {
         "CircleLend neighborhood sharing platform showing hero banner, radius filter, and item cards including Ladder, SS Bat, iPhone 17, and DSLR Camera",
       imageWidth: 1220,
       imageHeight: 948,
-      previewType: "circlelend",
     },
   ] satisfies ProjectItem[],
   certifications: [
