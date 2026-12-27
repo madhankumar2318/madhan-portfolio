@@ -246,5 +246,17 @@ export const PORTFOLIO_DATA = {
       imageUrl: null,
       verificationUrl: null,
     },
+    {
+      title: "SQL (Advanced)",
+      issuer: "HackerRank",
+      imageUrl: null,
+      verificationUrl: null,
+    },
+    {
+      title: "AI Fluency: AI Capabilities & Limitations",
+      issuer: "Anthropic",
+      imageUrl: null,
+      verificationUrl: null,
+    },
   ] satisfies CertificationItem[],
 } as const;

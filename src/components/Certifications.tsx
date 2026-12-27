@@ -37,7 +37,7 @@ export default function Certifications() {
           />
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PORTFOLIO_DATA.certifications.map((cert, index) => (
             <motion.div
               key={cert.title}
