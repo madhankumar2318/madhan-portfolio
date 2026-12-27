@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { GithubIcon, LeetcodeIcon, LinkedinIcon } from "./BrandIcons";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { scrollToSection } from "@/lib/scroll";
 
 export default function Hero() {
   const { linkedin, github, leetcode } = PORTFOLIO_DATA.socials;
@@ -193,6 +194,10 @@ export default function Hero() {
             <div>
               <a
                 href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("projects");
+                }}
                 className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#4C8DFF] px-5 py-3 text-sm font-semibold text-[#040917] shadow-[0_8px_30px_rgba(76,141,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#669eff] hover:shadow-[0_12px_36px_rgba(76,141,255,0.5)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[48px] sm:w-auto sm:px-6"
               >
                 <span>Explore My Projects</span>

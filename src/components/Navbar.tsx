@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FileText, Menu, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { scrollToSection } from "@/lib/scroll";
 import { BrandMark } from "./BrandIcons";
 import ResumeModal from "./ResumeModal";
 
@@ -51,6 +53,16 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (window.location.hash === "#home") {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+  }, []);
+
+  useEffect(() => {
     if (!mobileOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
@@ -59,8 +71,13 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
 
-  const handleLinkClick = () => {
+  const handleSectionClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    e.preventDefault();
     setMobileOpen(false);
+    scrollToSection(sectionId);
   };
 
   return (
@@ -68,6 +85,10 @@ export default function Navbar() {
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <a
         href="#main-content"
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToSection("main-content");
+        }}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[#4C8DFF] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#040917]"
       >
         Skip to main content
@@ -84,6 +105,7 @@ export default function Navbar() {
         {/* Brand Monogram */}
         <a
           href="#home"
+          onClick={(e) => handleSectionClick(e, "home")}
           className="group flex min-w-0 items-center gap-2 rounded-lg sm:gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF]"
         >
           <BrandMark className="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
@@ -100,6 +122,7 @@ export default function Navbar() {
               <li key={item.id}>
                 <a
                   href={item.href}
+                  onClick={(e) => handleSectionClick(e, item.id)}
                   className={`relative rounded-xl px-3.5 py-2 text-xs font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4C8DFF] ${
                     isActive
                       ? "text-[#F5F7FA]"
@@ -173,7 +196,7 @@ export default function Navbar() {
                   <li key={item.id}>
                     <a
                       href={item.href}
-                      onClick={handleLinkClick}
+                      onClick={(e) => handleSectionClick(e, item.id)}
                       className={`flex min-h-[44px] items-center justify-center rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
                         isActive
                           ? "border border-[#4C8DFF]/30 bg-[#4C8DFF]/15 text-[#F5F7FA]"

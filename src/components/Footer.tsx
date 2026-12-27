@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { ArrowUp, Mail } from "lucide-react";
 import { GithubIcon, LeetcodeIcon, LinkedinIcon } from "./BrandIcons";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { scrollToSection } from "@/lib/scroll";
 import SectionDivider from "./SectionDivider";
 
 const emptySubscribe = () => () => {};
@@ -17,7 +18,7 @@ export default function Footer() {
   const { linkedin, github, leetcode } = PORTFOLIO_DATA.socials;
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToSection("home");
   };
 
   return (
