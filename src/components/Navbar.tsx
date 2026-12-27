@@ -96,7 +96,7 @@ export default function Navbar() {
 
       <nav
         aria-label="Primary Navigation"
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
+        className={`relative z-10 mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-5 ${
           scrolled
             ? "glass-nav"
             : "border border-[#7698FF]/12 bg-[#040917]/50 backdrop-blur-md"
@@ -178,38 +178,59 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer & Tap-Outside Backdrop */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            id="mobile-navigation-menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="glass-nav mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden"
-          >
-            <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-              {PORTFOLIO_DATA.navigation.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <li key={item.id}>
-                    <a
-                      href={item.href}
-                      onClick={(e) => handleSectionClick(e, item.id)}
-                      className={`flex min-h-[44px] items-center justify-center rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-                        isActive
-                          ? "border border-[#4C8DFF]/30 bg-[#4C8DFF]/15 text-[#F5F7FA]"
-                          : "text-[#9CA8B8] hover:bg-white/[0.05] hover:text-[#F5F7FA]"
-                      }`}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
+          <>
+            <motion.div
+              key="mobile-nav-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
+              aria-hidden="true"
+              className="fixed inset-0 z-0 bg-[#040917]/55 backdrop-blur-[2px] lg:hidden"
+            />
+            <motion.div
+              key="mobile-navigation-menu"
+              id="mobile-navigation-menu"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="glass-nav relative z-10 mx-auto mt-2 max-w-6xl rounded-2xl p-3 lg:hidden"
+            >
+              <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {PORTFOLIO_DATA.navigation.map((item, index, list) => {
+                  const isActive = activeSection === item.id;
+                  const spanClass =
+                    index === list.length - 1
+                      ? `${list.length % 2 === 1 ? "col-span-2" : ""} ${
+                          list.length % 3 === 1
+                            ? "sm:col-span-3"
+                            : "sm:col-span-1"
+                        }`.trim()
+                      : undefined;
+                  return (
+                    <li key={item.id} className={spanClass}>
+                      <a
+                        href={item.href}
+                        onClick={(e) => handleSectionClick(e, item.id)}
+                        className={`flex min-h-[44px] items-center justify-center rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                          isActive
+                            ? "border border-[#4C8DFF]/30 bg-[#4C8DFF]/15 text-[#F5F7FA]"
+                            : "text-[#9CA8B8] hover:bg-white/[0.05] hover:text-[#F5F7FA]"
+                        }`}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

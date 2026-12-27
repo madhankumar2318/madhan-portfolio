@@ -38,7 +38,8 @@ export default function Footer() {
             {PORTFOLIO_DATA.personal.displayName}
           </p>
           <p className="mt-1 text-xs text-[#9CA8B8]">
-            Full Stack Developer | Aspiring Software Engineer
+            {PORTFOLIO_DATA.personal.primaryRole} |{" "}
+            {PORTFOLIO_DATA.personal.secondaryRole}
           </p>
         </div>
 

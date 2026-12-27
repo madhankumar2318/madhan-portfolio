@@ -3,8 +3,23 @@
 import { motion } from "framer-motion";
 import { Award, ExternalLink } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import {
+  AnthropicIcon,
+  HackerRankIcon,
+  MicrosoftIcon,
+  NptelIcon,
+  UdemyIcon,
+} from "./BrandIcons";
 import SectionDivider from "./SectionDivider";
 import SectionHeader from "./SectionHeader";
+
+const ISSUER_ICONS: Record<string, React.ReactNode> = {
+  Microsoft: <MicrosoftIcon className="h-5 w-5" />,
+  NPTEL: <NptelIcon className="h-5 w-5" />,
+  Udemy: <UdemyIcon className="h-5 w-5" />,
+  Anthropic: <AnthropicIcon className="h-5 w-5" />,
+  HackerRank: <HackerRankIcon className="h-5 w-5" />,
+};
 
 export default function Certifications() {
   return (
@@ -48,8 +63,10 @@ export default function Certifications() {
               className="glass-panel group flex flex-col justify-between rounded-2xl p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#9270FF]/50 hover:shadow-[0_18px_40px_rgba(2,6,18,0.65)]"
             >
               <div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7698FF]/15 bg-[#040917]/80 transition-colors duration-300 group-hover:border-[#9270FF]/45">
-                  <Award className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7698FF]/15 bg-[#040917]/80 text-[#9270FF] transition-colors duration-300 group-hover:border-[#9270FF]/45 group-hover:bg-[#9270FF]/12 group-hover:text-[#B49BFF]">
+                  {ISSUER_ICONS[cert.issuer] ?? (
+                    <Award className="h-5 w-5" aria-hidden="true" />
+                  )}
                 </div>
 
                 {cert.imageUrl && (

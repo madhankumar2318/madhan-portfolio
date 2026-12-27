@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ExternalLink, X } from "lucide-react";
+import { ExternalLink, Maximize2, X } from "lucide-react";
 import type { ProjectItem } from "@/data/portfolio";
 
 interface ProjectPreviewProps {
@@ -42,7 +42,7 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
           onClick={() => setLightboxOpen(true)}
           aria-label={`View full screenshot of ${project.title}`}
           title={`View full preview of ${project.title}`}
-          className="block w-full cursor-pointer overflow-hidden bg-[#040917] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4C8DFF]"
+          className="group/preview relative block w-full cursor-pointer overflow-hidden bg-[#040917] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4C8DFF]"
         >
           <Image
             src={project.imageSrc}
@@ -51,8 +51,16 @@ export default function ProjectPreview({ project }: ProjectPreviewProps) {
             height={project.imageHeight}
             quality={95}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 750px"
-            className="block h-auto w-full"
+            className="block h-auto w-full transition-transform duration-500 ease-out group-hover/preview:scale-[1.015] motion-reduce:transform-none motion-reduce:transition-none"
           />
+
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 bottom-3 inline-flex translate-y-1 items-center gap-1.5 rounded-full border border-[#7698FF]/30 bg-[#040917]/80 px-3 py-1.5 font-mono text-[11px] font-medium text-[#F5F7FA] opacity-0 shadow-[0_8px_24px_rgba(2,6,18,0.7)] backdrop-blur-md transition-all duration-300 ease-out group-hover/preview:translate-y-0 group-hover/preview:opacity-100 group-focus-visible/preview:translate-y-0 group-focus-visible/preview:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none"
+          >
+            <Maximize2 className="h-3 w-3 text-[#4C8DFF]" />
+            <span>Full Preview</span>
+          </span>
         </button>
       </div>
 

@@ -139,7 +139,7 @@ interface SkillOutlineIconProps extends React.SVGProps<SVGSVGElement> {
   children: React.ReactNode;
 }
 
-/** Shared 24x24 outline frame keeping technical skill icons uniform in weight. */
+/** Shared 24x24 outline frame keeping skill and issuer icons uniform in weight. */
 function SkillOutlineIcon({
   children,
   className = "h-4 w-4",
@@ -227,6 +227,64 @@ export function GitLogoIcon(props: React.SVGProps<SVGSVGElement>) {
       <circle cx="15.5" cy="12" r="1.3" />
       <path d="M11.5 10.3v3.9" />
       <path d="M12.6 9.8 14.4 11.2" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Four-pane grid emblem representing Microsoft. */
+export function MicrosoftIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <rect x="4.5" y="4.5" width="6.2" height="6.2" rx="1" />
+      <rect x="13.3" y="4.5" width="6.2" height="6.2" rx="1" />
+      <rect x="4.5" y="13.3" width="6.2" height="6.2" rx="1" />
+      <rect x="13.3" y="13.3" width="6.2" height="6.2" rx="1" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Open academic textbook emblem representing NPTEL coursework. */
+export function NptelIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <path d="M12 7v12.5" />
+      <path d="M3.5 5.5A6.5 6.5 0 0 1 12 7a6.5 6.5 0 0 1 8.5-1.5v12.5A6.5 6.5 0 0 0 12 19.5a6.5 6.5 0 0 0-8.5-1.5Z" />
+      <path d="M6.8 9.8h2.4" />
+      <path d="M14.8 9.8h2.4" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Upward chevron over U monogram representing Udemy. */
+export function UdemyIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <path d="m7.5 7.4 4.5-3.8 4.5 3.8" />
+      <path d="M7 10.2v5a5 5 0 0 0 10 0v-5" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Geometric A-slash monogram representing Anthropic. */
+export function AnthropicIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <path d="M4.6 19 8.6 5.5l4 13.5" />
+      <path d="M6.1 14.5h5" />
+      <path d="M14.6 5.5 19.2 19" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Hexagon wrapping H-cursor emblem representing HackerRank. */
+export function HackerRankIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <path d="M12 2.8 19.8 7.3v9.4L12 21.2l-7.8-4.5V7.3Z" />
+      <path d="M8.2 8.2v7.6" />
+      <path d="M12.8 8.2v7.6" />
+      <path d="M8.2 12h4.6" />
+      <path d="M14.8 15.4h1.7" />
     </SkillOutlineIcon>
   );
 }
