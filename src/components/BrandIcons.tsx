@@ -134,3 +134,99 @@ export function BrandMark(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+interface SkillOutlineIconProps extends React.SVGProps<SVGSVGElement> {
+  children: React.ReactNode;
+}
+
+/** Shared 24x24 outline frame keeping technical skill icons uniform in weight. */
+function SkillOutlineIcon({
+  children,
+  className = "h-4 w-4",
+  ...props
+}: SkillOutlineIconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** Outline coffee cup with twin steam wisps representing Java. */
+export function JavaIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <path d="M5 10.5h10.5v4a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5v-4Z" />
+      <path d="M15.5 11.5H17a2.2 2.2 0 0 1 0 4.4h-1.5" />
+      <path d="M4.5 21.5h12" />
+      <path d="M8.5 3.5c1.1 1.2-1.1 2.4 0 3.6" />
+      <path d="M12.5 3.5c1.1 1.2-1.1 2.4 0 3.6" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Hexagonal Spring Boot mark with leaf motif. */
+export function SpringBootIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z" />
+      <path d="M16 8.5c-4.2.4-7.2 3.1-7.5 7.2 3.9-.2 7.1-2.9 7.5-7.2Z" />
+      <path d="M8.5 15.7 13.2 11" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Container whale silhouette representing Docker. */
+export function DockerIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <rect x="6" y="8" width="3" height="2.6" rx="0.4" />
+      <rect x="10" y="8" width="3" height="2.6" rx="0.4" />
+      <rect x="10" y="4.5" width="3" height="2.6" rx="0.4" />
+      <rect x="14" y="8" width="3" height="2.6" rx="0.4" />
+      <path d="M2.5 12.2h15c1.3 0 2.5-.5 3.3-1.5.7 1 .8 2.2.2 3.4-1.1 2.9-3.9 5.1-8.5 5.1-5.8 0-9.3-3-10-7Z" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Cloud with smile-arrow arc representing AWS. */
+export function AwsIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <path d="M6.5 14.5h11a3.2 3.2 0 0 0 .3-6.4 4.6 4.6 0 0 0-8.9-1.2A3.6 3.6 0 0 0 6.5 14.5Z" />
+      <path d="M5.5 18c4 2.2 9.5 2.2 13.5-.3" />
+      <path d="M17.3 17l1.8.6-.5 1.8" />
+    </SkillOutlineIcon>
+  );
+}
+
+/** Diamond commit-branch emblem representing Git. */
+export function GitLogoIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <SkillOutlineIcon {...props}>
+      <rect
+        x="5.5"
+        y="5.5"
+        width="13"
+        height="13"
+        rx="2.5"
+        transform="rotate(45 12 12)"
+      />
+      <circle cx="11.5" cy="9" r="1.3" />
+      <circle cx="11.5" cy="15.5" r="1.3" />
+      <circle cx="15.5" cy="12" r="1.3" />
+      <path d="M11.5 10.3v3.9" />
+      <path d="M12.6 9.8 14.4 11.2" />
+    </SkillOutlineIcon>
+  );
+}

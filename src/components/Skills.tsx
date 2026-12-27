@@ -1,8 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Cloud, Code2, Cpu, GitBranch } from "lucide-react";
+import { Cloud, Code2, Cpu, Database, GitBranch } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import {
+  AwsIcon,
+  DockerIcon,
+  GithubIcon,
+  GitLogoIcon,
+  JavaIcon,
+  SpringBootIcon,
+} from "./BrandIcons";
 import SectionDivider from "./SectionDivider";
 import SectionHeader from "./SectionHeader";
 
@@ -17,6 +25,16 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   "Developer Tools": (
     <GitBranch className="h-5 w-5 text-[#9270FF]" aria-hidden="true" />
   ),
+};
+
+const SKILL_ICONS: Record<string, React.ReactNode> = {
+  Java: <JavaIcon className="h-4 w-4" />,
+  SQL: <Database className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />,
+  "Spring Boot": <SpringBootIcon className="h-4 w-4" />,
+  Docker: <DockerIcon className="h-4 w-4" />,
+  AWS: <AwsIcon className="h-4 w-4" />,
+  Git: <GitLogoIcon className="h-4 w-4" />,
+  GitHub: <GithubIcon className="h-4 w-4" />,
 };
 
 export default function Skills() {
@@ -85,12 +103,20 @@ export default function Skills() {
                   {group.items.map((skill) => (
                     <div
                       key={skill}
-                      className="flex items-center gap-3 rounded-xl border border-[#7698FF]/15 bg-[#040917]/75 px-4 py-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.01] hover:border-[#4C8DFF] hover:bg-[#4C8DFF]/[0.07] hover:shadow-[0_10px_24px_rgba(76,141,255,0.14)]"
+                      className="group/skill flex items-center gap-3 rounded-xl border border-[#7698FF]/15 bg-[#040917]/75 px-3.5 py-2.5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.01] hover:border-[#4C8DFF] hover:bg-[#4C8DFF]/[0.07] hover:shadow-[0_10px_24px_rgba(76,141,255,0.14)]"
                     >
                       <span
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C8DFF]"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#7698FF]/18 bg-[#08142F]/85 text-[#4C8DFF] transition-colors duration-200 group-hover/skill:border-[#4C8DFF]/50 group-hover/skill:bg-[#4C8DFF]/15 group-hover/skill:text-[#89AFFF]"
                         aria-hidden="true"
-                      />
+                      >
+                        {SKILL_ICONS[skill] ?? (
+                          <Code2
+                            className="h-4 w-4"
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </span>
                       <span className="text-sm font-semibold text-[#F5F7FA]">
                         {skill}
                       </span>
