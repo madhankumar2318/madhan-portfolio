@@ -66,7 +66,7 @@ export const PORTFOLIO_DATA = {
   socials: {
     linkedin: {
       label: "LinkedIn",
-      url: "https://www.linkedin.com/in/madhan-kumar-019831360/",
+      url: "https://www.linkedin.com/in/madhan-kumar-s-019831360/",
     } satisfies SocialLinkConfig,
     github: {
       label: "GitHub",

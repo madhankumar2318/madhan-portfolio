@@ -106,6 +106,6 @@ public/
 ## Connect
 
 - **Portfolio:** [madhan-portfolio-green.vercel.app](https://madhan-portfolio-green.vercel.app)
-- **LinkedIn:** [linkedin.com/in/madhan-kumar-019831360](https://www.linkedin.com/in/madhan-kumar-019831360/)
+- **LinkedIn:** [linkedin.com/in/madhan-kumar-s-019831360](https://www.linkedin.com/in/madhan-kumar-s-019831360/)
 - **GitHub:** [github.com/madhankumar2318](https://github.com/madhankumar2318)
 - **LeetCode:** [leetcode.com/u/madhanSK](https://leetcode.com/u/madhanSK/)
